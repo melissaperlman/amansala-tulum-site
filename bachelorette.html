@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bachelorette Tulum — Amansala</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Jost:wght@200;300;400;500&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.cdnfonts.com/css/archetype-bayer-universal" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Jost', sans-serif; font-weight: 300; background: #FAF0EE; color: #3a2d28; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+
+:root {
+  --beige: #FAF0EE; --beige-mid: #F2DFE4; --beige-dark: #E8CBCF;
+  --pink: #C97A8C; --pink-light: #E8B4C0; --pink-pale: #F5D8DE;
+  --brown: #3a2d28; --brown-mid: #6b5248; --brown-light: #9a7e74;
+  --white: #FDFAF7;
+  --font-bayer: 'Archetype Bayer Universal', sans-serif;
+  --font-serif: 'Cormorant Garamond', serif;
+  --font-sans: 'Jost', sans-serif;
+  --font-script: 'Dancing Script', cursive;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ── NAV ── */
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 28px 48px; transition: background 0.4s, padding 0.4s; }
+nav.scrolled { background: rgba(245,237,228,0.96); backdrop-filter: blur(10px); padding: 16px 48px; box-shadow: 0 1px 20px rgba(58,45,40,0.08); }
+.nav-logo img { height: 44px; width: auto; display: block; filter: brightness(0) invert(1); opacity: 0.9; transition: filter 0.4s; }
+nav.scrolled .nav-logo img { filter: brightness(0); opacity: 0.75; }
+.nav-links { display: flex; gap: 32px; list-style: none; align-items: center; }
+.nav-links a { font-family: var(--font-bayer); font-size: 9px; letter-spacing: 0.3em; text-transform: lowercase; color: rgba(245,240,230,0.8); text-decoration: none; transition: color 0.3s; }
+nav.scrolled .nav-links a { color: var(--brown-mid); }
+.nav-links a:hover { color: var(--pink); }
+.nav-book { font-family: var(--font-bayer); font-size: 13px; letter-spacing: 0.18em; text-transform: lowercase; padding: 9px 22px; border: 1px solid rgba(245,240,230,0.5); color: rgba(245,240,230,0.9); text-decoration: none; transition: all 0.3s; }
+nav.scrolled .nav-book { border-color: var(--pink); color: var(--pink); }
+.nav-book:hover { background: var(--pink); border-color: var(--pink); color: var(--white); }
+@media(max-width:900px){ .nav-links { display: none; } nav { padding: 20px 24px; } }
+
+/* ── HERO ── */
+.hero { position: relative; height: 100vh; min-height: 640px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.hero-slides { position: absolute; inset: 0; }
+.hero-slide { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transition: opacity 1.6s ease-in-out; }
+.hero-slide.active { opacity: 1; }
+.hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(30,15,20,0.2) 0%, rgba(30,15,20,0.75) 100%); z-index: 1; }
+.hero-content { position: relative; z-index: 2; text-align: center; padding: 0 24px; }
+.hero-eyebrow { font-family: var(--font-bayer); font-size: 20px; letter-spacing: 0.35em; color: rgba(255,240,235,0.85); margin-bottom: 20px; display: block; }
+.hero-script { font-family: var(--font-script); font-size: clamp(4rem,9vw,10rem); color: #fce8ed; line-height: 1; margin-bottom: 20px; display: block; text-shadow: 0 2px 48px rgba(180,80,100,0.35); }
+.hero-tagline { font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: clamp(18px,2.2vw,26px); color: #fff; text-shadow: 0 1px 12px rgba(0,0,0,0.4); max-width: 640px; margin: 0 auto 44px; line-height: 1.65; }
+.hero-cta { display: inline-block; font-family: var(--font-bayer); font-size: 10px; letter-spacing: 0.3em; text-transform: lowercase; padding: 16px 44px; border: 1px solid rgba(255,220,225,0.55); color: #fce8ed; text-decoration: none; transition: all 0.3s; }
+.hero-cta:hover { background: #fce8ed; color: var(--brown); }
+
+/* ── INTRO ── */
+.intro-section { background: var(--white); padding: 100px 48px; text-align: center; border-bottom: 3px solid var(--pink-light); }
+.intro-section .eyebrow { font-family: var(--font-bayer); font-size: 13px; letter-spacing: 0.3em; color: var(--pink); display: block; margin-bottom: 20px; }
+.intro-section h2 { font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: clamp(2rem,4vw,3.8rem); color: var(--brown); line-height: 1.1; margin-bottom: 28px; }
+.intro-section p { font-family: var(--font-sans); font-size: clamp(15px,1.6vw,18px); font-weight: 300; color: var(--brown-mid); max-width: 720px; margin: 0 auto; line-height: 1.95; }
+
+/* ── VILLAS ── */
+.villas-section { background: var(--pink-pale); padding: 100px 48px; }
+.villas-section .section-eyebrow { display: block; font-family: var(--font-bayer); font-size: 9px; letter-spacing: 0.45em; text-transform: lowercase; color: var(--pink); text-align: center; margin-bottom: 16px; }
+.villas-section h2 { font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: clamp(2rem,3.5vw,3.2rem); color: var(--brown); text-align: center; margin-bottom: 16px; line-height: 1.15; }
+.villas-subtitle { font-family: var(--font-serif); font-style: italic; font-size: clamp(15px,1.6vw,19px); color: var(--brown-light); text-align: center; max-width: 560px; margin: 0 auto 72px; line-height: 1.7; }
+.villas-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; max-width: 1000px; margin: 0 auto; }
+.villa-card { background: var(--white); padding: 52px 48px 60px; border-top: 4px solid var(--pink); }
+.villa-tag { font-family: var(--font-bayer); font-size: 8px; letter-spacing: 0.4em; text-transform: lowercase; color: var(--pink); display: block; margin-bottom: 16px; }
+.villa-card h3 { font-family: var(--font-script); font-size: clamp(2.2rem,3.5vw,3.2rem); color: var(--brown); margin-bottom: 20px; line-height: 1.1; }
+.villa-card p { font-family: var(--font-sans); font-size: 14px; font-weight: 300; color: var(--brown-mid); line-height: 1.9; margin-bottom: 28px; }
+.villa-details { list-style: none; }
+.villa-details li { font-family: var(--font-sans); font-size: 13px; font-weight: 300; color: var(--brown-mid); padding: 10px 0; border-bottom: 1px solid var(--beige-dark); display: flex; gap: 14px; align-items: flex-start; }
+.villa-details li:last-child { border-bottom: none; }
+.villa-details li::before { content: ''; display: block; width: 16px; min-width: 16px; height: 1px; background: var(--pink-light); margin-top: 9px; }
+.villa-badge { display: inline-block; font-family: var(--font-bayer); font-size: 7px; letter-spacing: 0.25em; text-transform: lowercase; color: var(--pink); border: 1px solid var(--pink-light); padding: 4px 10px; margin-top: 24px; }
+@media(max-width:700px){ .villas-grid { grid-template-columns: 1fr; } .villa-card { padding: 44px 32px 52px; } }
+
+/* ── BEST OF BOTH WORLDS ── */
+.both-section { background: var(--beige-mid); padding: 100px 48px; }
+.both-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; max-width: 1100px; margin: 0 auto; align-items: center; }
+.both-image { overflow: hidden; min-height: 500px; position: relative; }
+.both-image img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s var(--ease); }
+.both-image:hover img { transform: scale(1.04); }
+.both-text { padding: 72px 64px; background: var(--white); }
+.both-text .eyebrow { font-family: var(--font-bayer); font-size: 9px; letter-spacing: 0.45em; text-transform: lowercase; color: var(--pink); display: block; margin-bottom: 16px; }
+.both-text h2 { font-family: var(--font-script); font-size: clamp(2.8rem,4.5vw,4.5rem); color: var(--brown); line-height: 1.1; margin-bottom: 24px; }
+.both-text p { font-family: var(--font-sans); font-size: 14px; font-weight: 300; color: var(--brown-mid); line-height: 1.95; margin-bottom: 16px; }
+.both-list { list-style: none; margin-top: 28px; }
+.both-list li { font-family: var(--font-sans); font-size: 13.5px; font-weight: 300; color: var(--brown); padding: 11px 0; border-bottom: 1px solid var(--beige-dark); display: flex; gap: 14px; align-items: flex-start; }
+.both-list li:last-child { border-bottom: none; }
+.both-list li::before { content: ''; display: block; width: 16px; min-width: 16px; height: 1px; background: var(--pink); margin-top: 9px; }
+@media(max-width:860px){ .both-inner { grid-template-columns: 1fr; } .both-image { min-height: 360px; } .both-text { padding: 60px 32px; } }
+
+/* ── WELLNESS PACKAGE ── */
+.package-section { background: var(--pink-pale); padding: 100px 48px; text-align: center; }
+.package-section .section-eyebrow { display: block; font-family: var(--font-bayer); font-size: 9px; letter-spacing: 0.45em; text-transform: lowercase; color: var(--pink); margin-bottom: 16px; }
+.package-section h2 { font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: clamp(2rem,3.5vw,3.2rem); color: var(--brown); margin-bottom: 16px; line-height: 1.15; }
+.package-price-tag { font-family: var(--font-serif); font-style: italic; font-size: clamp(3.5rem,6vw,6rem); font-weight: 300; color: var(--pink); display: block; line-height: 1; margin-bottom: 8px; }
+.package-price-label { font-family: var(--font-bayer); font-size: 13px; letter-spacing: 0.25em; text-transform: lowercase; color: var(--brown-light); display: block; margin-bottom: 56px; }
+.package-items { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; max-width: 900px; margin: 0 auto 48px; text-align: left; }
+.package-item { background: var(--white); padding: 32px 28px 36px; border-top: 3px solid var(--pink); }
+.package-item-num { font-family: var(--font-serif); font-style: italic; font-size: 2.2rem; color: var(--pink-light); display: block; margin-bottom: 10px; line-height: 1; }
+.package-item h4 { font-family: var(--font-bayer); font-size: 10px; letter-spacing: 0.1em; text-transform: lowercase; color: var(--brown); margin-bottom: 8px; }
+.package-item p { font-family: var(--font-sans); font-size: 12px; font-weight: 300; color: var(--brown-mid); line-height: 1.8; }
+.package-note { font-family: var(--font-serif); font-style: italic; font-size: clamp(14px,1.4vw,17px); color: var(--brown-mid); max-width: 600px; margin: 0 auto; line-height: 1.7; }
+@media(max-width:720px){ .package-items { grid-template-columns: 1fr; max-width: 400px; } }
+
+/* ── TESTIMONIALS ── */
+.testimonials-section { background: var(--beige); padding: 100px 48px; }
+.testimonials-section .section-eyebrow { display: block; font-family: var(--font-bayer); font-size: 9px; letter-spacing: 0.45em; text-transform: lowercase; color: var(--pink); text-align: center; margin-bottom: 16px; }
+.testimonials-section h2 { font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: clamp(2rem,3.5vw,3.2rem); color: var(--brown); text-align: center; margin-bottom: 72px; line-height: 1.15; }
+.testimonials-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 3px; max-width: 1200px; margin: 0 auto; }
+.testimonial-card { background: var(--white); padding: 48px 40px 52px; border-top: 4px solid var(--pink-light); }
+.testimonial-quote { font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: clamp(14px,1.4vw,16px); color: var(--brown-mid); line-height: 1.9; margin-bottom: 32px; }
+.testimonial-quote::before { content: '"'; font-size: 3.5rem; color: var(--pink-light); display: block; line-height: 0.8; margin-bottom: 12px; font-style: normal; font-family: var(--font-serif); }
+.testimonial-author { font-family: var(--font-bayer); font-size: 8px; letter-spacing: 0.3em; text-transform: lowercase; color: var(--pink); }
+@media(max-width:900px){ .testimonials-grid { grid-template-columns: 1fr; max-width: 560px; margin: 0 auto; } }
+
+/* ── CTA ── */
+.cta-section { background: var(--pink); padding: 120px 48px; text-align: center; }
+.cta-section .eyebrow { font-family: var(--font-bayer); font-size: 9px; letter-spacing: 0.45em; text-transform: lowercase; color: rgba(255,240,235,0.6); margin-bottom: 24px; display: block; }
+.cta-section h2 { font-family: var(--font-script); font-size: clamp(3rem,6vw,6rem); color: var(--white); line-height: 1.1; margin-bottom: 20px; }
+.cta-section p { font-family: var(--font-sans); font-size: 14px; font-weight: 300; color: rgba(255,240,235,0.8); margin-bottom: 52px; max-width: 480px; margin-left: auto; margin-right: auto; line-height: 1.9; }
+.cta-btn { display: inline-block; font-family: var(--font-bayer); font-size: 10px; letter-spacing: 0.3em; text-transform: lowercase; text-decoration: none; padding: 18px 52px; border: 1px solid rgba(255,240,235,0.7); color: var(--white); transition: background 0.3s, color 0.3s; }
+.cta-btn:hover { background: var(--white); color: var(--pink); }
+
+/* ── FOOTER ── */
+footer { background: var(--brown); padding: 48px; text-align: center; }
+footer p { font-family: var(--font-bayer); font-size: 8px; letter-spacing: 0.3em; text-transform: lowercase; color: rgba(245,237,228,0.3); }
+
+/* ── FADE UP ── */
+.fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.9s ease, transform 0.9s ease; }
+.fade-up.visible { opacity: 1; transform: none; }
+.fade-up.d1 { transition-delay: 0.1s; }
+.fade-up.d2 { transition-delay: 0.2s; }
+.fade-up.d3 { transition-delay: 0.3s; }
+
+@media(max-width:600px){
+  .intro-section, .villas-section, .both-section, .package-section,
+  .testimonials-section, .cta-section { padding: 72px 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="how-to-book.html" class="nav-logo">
+    <img src="../images/amansala-logo.png" alt="Amansala">
+  </a>
+  <ul class="nav-links">
+    <li><a href="how-to-book.html">Home</a></li>
+    <li><a href="spa.html">Spa</a></li>
+    <li><a href="beach-club.html">Beach Club</a></li>
+    <li><a href="bachelorette.html">Bachelorette</a></li>
+    <li><a href="host-a-retreat.html">Retreats</a></li>
+    <li><a href="blog.html">Journal</a></li>
+  </ul>
+  <a href="https://wa.me/525592252190" target="_blank" class="nav-book">plan your trip</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-slides">
+    <div class="hero-slide active" style="background-image:url('bachelorette-party.jpeg');background-position:center 20%;"></div>
+    <div class="hero-slide" style="background-image:url('girlsgroup.webp');background-position:center 30%;"></div>
+    <div class="hero-slide" style="background-image:url('beach-pool-bachelorette.jpeg');background-position:center 50%;"></div>
+    <div class="hero-slide" style="background-image:url('beach-club.jpeg');background-position:center 40%;"></div>
+    <div class="hero-slide" style="background-image:url('tulum-beach.jpeg');background-position:center 30%;"></div>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="hero-eyebrow">Amansala · Tulum · Mexico</span>
+    <span class="hero-script">Bachelorette</span>
+    <p class="hero-tagline">The perfect blend of party and pampering — your villa, your crew, the full support of the hotel.</p>
+    <a href="#villas" class="hero-cta">explore packages</a>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section class="intro-section fade-up">
+  <span class="eyebrow" style="color:var(--pink);font-size:13px;letter-spacing:0.3em;">owned by a woman · for women · celebrate with us</span>
+  <h2>Why host your bachelorette at Amansala?</h2>
+  <p>A beautiful 6-bedroom beachfront villa — with everything a private hotel can offer. The best of both worlds: total privacy for your group, with attentive staff, a spa, beach club, yoga, and packages designed to make your celebration extraordinary. Outside the party zone, but just 6 minutes from anywhere you want to go.</p>
+</section>
+
+<!-- VILLA RECOMMENDATIONS -->
+<section class="villas-section" id="villas">
+  <span class="section-eyebrow fade-up">where to stay</span>
+  <h2 class="fade-up">We recommend</h2>
+  <p class="villas-subtitle fade-up">Your private villa — with the full support of a boutique hotel. The best of both worlds.</p>
+  <div class="villas-grid">
+    <div class="villa-card fade-up d1">
+      <span class="villa-tag">6 bedrooms · up to 10 guests</span>
+      <h3>Casa Shanti</h3>
+      <p>The best of both worlds — a private villa that feels like home, with the full service of a hotel at your fingertips. Perfect for groups of 5 to 10.</p>
+      <ul class="villa-details">
+        <li>3 King bedrooms</li>
+        <li>3 Double bedrooms (2 queens each)</li>
+        <li>Cozy, intimate living room</li>
+        <li>Full access to beach club, spa &amp; yoga</li>
+        <li>Attentive staff to take care of every detail</li>
+      </ul>
+      <span class="villa-badge">guest favourite</span>
+    </div>
+    <div class="villa-card fade-up d2">
+      <span class="villa-tag">6 bedrooms · up to 10 guests</span>
+      <h3>Casa Grande</h3>
+      <p>The best of both worlds — spacious 2-story villa living with hotel services on demand. For groups of 5 to 10, or combine both villas for larger groups.</p>
+      <ul class="villa-details">
+        <li>6 bedrooms across 2 floors</li>
+        <li>Large, open-plan living room</li>
+        <li>Full access to beach club, spa &amp; yoga</li>
+        <li>Book both villas for groups of 15–20+</li>
+        <li>Extra hotel rooms available for larger parties</li>
+      </ul>
+      <span class="villa-badge">ideal for larger groups</span>
+    </div>
+  </div>
+  <p class="villas-subtitle fade-up" style="margin-top:48px;margin-bottom:0;">We take care of everything — from transport to dinner reservations to nights out at the best spots in Tulum. Just show up and celebrate.</p>
+</section>
+
+<!-- BEST OF BOTH WORLDS -->
+<div class="both-section fade-up">
+  <div class="both-inner">
+    <div class="both-image">
+      <img src="beach-pool-bachelorette.jpeg" alt="Amansala Beach Club">
+    </div>
+    <div class="both-text">
+      <span class="eyebrow">why amansala</span>
+      <h2>The Best of<br>Both Worlds</h2>
+      <p>Your villa, your crew — with the full support of a boutique hotel. Run by women, designed for women.</p>
+      <ul class="both-list">
+        <li>Best location in Tulum — outside the party zone, 6 min from everywhere</li>
+        <li>Beautiful 6-bedroom beachfront house, just for your group</li>
+        <li>Attentive, warm staff who take care of every detail</li>
+        <li>Beach Club — private beds, ocean views, cocktails</li>
+        <li>Spa — massages, Mayan healing, facials &amp; rituals</li>
+        <li>Yoga, fitness &amp; wellness packages to make it extra special</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- WELLNESS PACKAGE -->
+<section class="package-section fade-up">
+  <span class="section-eyebrow">add-on package</span>
+  <h2>The Wellness Package</h2>
+  <span class="package-price-tag">$185</span>
+  <span class="package-price-label">USD per person · add to any stay</span>
+  <div class="package-items" style="grid-template-columns:repeat(2,1fr);max-width:700px;">
+    <div class="package-item fade-up d1">
+      <span class="package-item-num">1</span>
+      <h4>Welcome Cocktail</h4>
+      <p>Toast the bride-to-be on arrival with a signature welcome drink for the whole group.</p>
+    </div>
+    <div class="package-item fade-up d2">
+      <span class="package-item-num">2</span>
+      <h4>Group Yoga or Mat Pilates</h4>
+      <p>A beachside class for the whole group — energize, connect, and start the celebration right.</p>
+    </div>
+    <div class="package-item fade-up d1">
+      <span class="package-item-num">3</span>
+      <h4>Mayan Clay Treatment</h4>
+      <p>A soulful beach ritual for the whole group — mineral-rich clay, laughter, and a glow to match.</p>
+    </div>
+    <div class="package-item fade-up d2">
+      <span class="package-item-num">4</span>
+      <h4>Spa Service</h4>
+      <p>One treatment per person — choose from massage, facial, Mayan healing, or reflexology.</p>
+    </div>
+  </div>
+  <p class="package-note">We'll help you design the ultimate Tulum bachelorette itinerary to match your group's vibe — whether that means wellness, adventure, or pure celebration.</p>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section fade-up">
+  <span class="section-eyebrow">real celebrations</span>
+  <h2>What our brides say</h2>
+  <div class="testimonials-grid">
+    <div class="testimonial-card fade-up d1">
+      <p class="testimonial-quote">Booking our bachelorette party at Amansala was an absolute dream come true! Casa Shanti provided the perfect backdrop for our celebration. We all booked 2 services — facials, massage, Mayan Healing, and Tarot — then did Mayan Clay and Ice bath as a group. It was the perfect way to start the long weekend, leaving us feeling utterly refreshed and ready to celebrate.</p>
+      <span class="testimonial-author">N. Hamel — Canada</span>
+    </div>
+    <div class="testimonial-card fade-up d2">
+      <p class="testimonial-quote">We booked Casa Grande and Casa Shanti for our group of 20 fabulous ladies. The magical yoga class Darlene led in the morning — themed around love — had us all in tears. One of the most memorable evenings was the dinner under the stars at Amansala. The setting was breathtaking, with twinkling lights and a delicious meal. Then a night out dancing at Gitano sealed it perfectly.</p>
+      <span class="testimonial-author">J. White — Connecticut</span>
+    </div>
+    <div class="testimonial-card fade-up d3">
+      <p class="testimonial-quote">As a group of 12 women celebrating our friend's upcoming wedding, we wanted to get in the best shape possible for the big day — and Amansala delivered beyond our expectations. Beachside yoga, HIIT sessions, strength training, and amazing healthy food. The setting was breathtaking. We absolutely recommend the Bachelorette Bootcamp experience.</p>
+      <span class="testimonial-author">S. Phillips — North Carolina</span>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section fade-up">
+  <span class="eyebrow">let's start planning</span>
+  <h2>Say yes to Tulum</h2>
+  <p>Message us on WhatsApp and we'll help you design the perfect bachelorette experience for your group.</p>
+  <a href="https://wa.me/525592252190" target="_blank" class="cta-btn">plan via whatsapp</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>&copy; 2026 Amansala · Tulum, Mexico</p>
+</footer>
+
+<script>
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60));
+
+const slides = document.querySelectorAll('.hero-slide');
+let cur = 0;
+setInterval(() => {
+  slides[cur].classList.remove('active');
+  cur = (cur + 1) % slides.length;
+  slides[cur].classList.add('active');
+}, 4500);
+
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, { threshold: 0.06 });
+document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

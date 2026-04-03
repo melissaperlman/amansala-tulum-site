@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Host a Retreat — Amansala Tulum</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Jost:wght@200;300;400;500&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.cdnfonts.com/css/archetype-bayer-universal" rel="stylesheet">
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Jost', sans-serif; font-weight: 300;
+  background: #4a4038; color: #F5F0E6;
+  overflow-x: hidden; -webkit-font-smoothing: antialiased;
+}
+:root {
+  --cream: #F5F0E6; --sand: #EDE2D2; --terracotta: #BDA68B;
+  --espresso: #574B3F; --nearblack: #362F28; --gold: #C4963A;
+  --font-bayer: 'Archetype Bayer Universal', sans-serif;
+  --font-serif: 'Cormorant Garamond', serif;
+  --font-sans: 'Jost', sans-serif;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 28px 48px; transition: background 0.4s, padding 0.4s;
+}
+nav.scrolled { background: rgba(26,23,20,0.96); backdrop-filter: blur(10px); padding: 16px 48px; }
+.nav-logo img { height: 44px; width: auto; display: block; filter: brightness(0) invert(1); opacity: 0.9; }
+.nav-links { display: flex; gap: 32px; list-style: none; align-items: center; }
+.nav-links a { font-family: var(--font-bayer); font-size: 15px; letter-spacing: 0.2em; text-transform: lowercase; color: rgba(245,240,230,0.85); text-decoration: none; transition: color 0.3s; }
+.nav-links a:hover { color: var(--cream); }
+.nav-book { font-family: var(--font-bayer); font-size: 13px; letter-spacing: 0.18em; text-transform: lowercase; padding: 9px 22px; border: 1px solid rgba(245,240,230,0.4); color: var(--cream); text-decoration: none; transition: all 0.3s; }
+.nav-book:hover { background: var(--cream); color: var(--nearblack); }
+@media(max-width:768px){ nav { padding: 20px 24px; } nav.scrolled { padding: 14px 24px; } }
+
+/* ── HERO ── */
+.hero {
+  position: relative; height: 100vh; min-height: 640px;
+  overflow: hidden; display: flex; align-items: center; justify-content: center;
+}
+.hero-slides { position: absolute; inset: 0; }
+.hero-slide {
+  position: absolute; inset: 0;
+  background-size: cover; background-position: center;
+  opacity: 0; transition: opacity 1.4s ease-in-out;
+}
+.hero-slide.active { opacity: 1; }
+.hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(20,14,8,0.25) 0%, rgba(20,14,8,0.78) 100%); z-index: 1; }
+
+/* Slide counter dots */
+.hero-dots { position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 3; }
+.hero-dot { width: 28px; height: 2px; background: rgba(245,240,230,0.3); transition: background 0.4s, width 0.4s; cursor: pointer; }
+.hero-dot.active { background: var(--cream); width: 44px; }
+.hero-content { position: relative; z-index: 2; text-align: center; padding: 0 24px; }
+.hero-eyebrow { font-family: var(--font-bayer); font-size: 24px; letter-spacing: 0.4em; color: rgba(245,240,230,0.85); margin-bottom: 24px; }
+.hero-content h1 { font-family: var(--font-bayer); font-size: clamp(42px,7vw,100px); color: var(--cream); letter-spacing: 0.06em; line-height: 0.95; text-transform: lowercase; margin-bottom: 32px; font-weight: 200; }
+/* Rotating hero phrases */
+.hero-phrases { height: clamp(34px,4vw,52px); position: relative; margin: 0 auto 40px; max-width: 720px; }
+.hero-phrase { position: absolute; inset: 0; font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: clamp(21px,2.8vw,32px); color: rgba(245,240,230,0.88); text-align: center; line-height: 1.4; opacity: 0; transition: opacity 1s ease; }
+.hero-phrase.active { opacity: 1; }
+.hero-cta { display: inline-block; font-family: var(--font-bayer); font-size: 12px; letter-spacing: 0.3em; text-transform: lowercase; padding: 18px 52px; border: 1px solid rgba(245,240,230,0.5); color: var(--cream); text-decoration: none; transition: all 0.3s; }
+.hero-cta:hover { background: var(--cream); color: var(--nearblack); }
+
+/* ── INTRO STRIP ── */
+.intro-strip { background: #4a4038; padding: 100px 48px; text-align: center; border-bottom: 1px solid rgba(196,150,58,0.12); }
+.intro-strip .eyebrow { font-family: var(--font-bayer); font-size: 22px; letter-spacing: 0.35em; color: var(--terracotta); margin-bottom: 28px; display: block; }
+.intro-headline { font-family: var(--font-bayer); font-size: clamp(2rem,5vw,5rem); font-weight: 200; letter-spacing: 0.12em; text-transform: lowercase; color: var(--cream); margin-bottom: 32px; }
+.intro-body { font-family: var(--font-sans); font-size: clamp(15px,1.6vw,18px); font-weight: 300; color: rgba(245,240,230,0.72); max-width: 700px; margin: 0 auto; line-height: 1.95; }
+
+/* ── LOCATION PANEL ── */
+.location-panel {
+  display: grid; grid-template-columns: 1fr 1fr; min-height: 380px;
+}
+.location-image { position: relative; overflow: hidden; max-height: 400px; }
+.location-image img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; display: block; transition: transform 1.2s var(--ease); }
+.location-panel:hover .location-image img { transform: scale(1.04); }
+.location-text {
+  background: var(--nearblack);
+  padding: 80px 64px;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.location-text .eyebrow { font-family: var(--font-bayer); font-size: 9px; letter-spacing: 0.45em; text-transform: lowercase; color: var(--terracotta); margin-bottom: 20px; display: block; }
+.location-text h2 { font-family: var(--font-serif); font-size: clamp(2rem,3vw,3rem); font-style: italic; font-weight: 300; color: var(--cream); line-height: 1.2; margin-bottom: 28px; }
+.location-text p { font-family: var(--font-sans); font-size: 14px; font-weight: 300; line-height: 1.95; color: rgba(245,240,230,0.65); margin-bottom: 16px; }
+.location-text .location-tag { font-family: var(--font-bayer); font-size: 8px; letter-spacing: 0.35em; text-transform: lowercase; color: rgba(245,240,230,0.3); margin-top: 16px; }
+@media(max-width:860px){ .location-panel { grid-template-columns: 1fr; } .location-image { height: 360px; } .location-text { padding: 60px 32px; } }
+
+/* ── WHY AMANSALA ── */
+.why-section { background: #5c4e44; padding: 0; overflow: hidden; }
+.why-header { padding: 100px 72px 72px; display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; border-bottom: 1px solid rgba(196,150,58,0.15); }
+.why-header-left { flex: 1; }
+.why-section .section-eyebrow { display: block; font-family: var(--font-bayer); font-size: 9px; letter-spacing: 0.45em; text-transform: lowercase; color: var(--terracotta); margin-bottom: 20px; }
+.why-section h2 { font-family: 'Dancing Script', cursive; font-size: clamp(2.2rem,4vw,4rem); font-weight: 600; color: var(--cream); line-height: 1.15; }
+.why-header-rule { width: 1px; height: 80px; background: rgba(196,150,58,0.3); flex-shrink: 0; }
+.why-header-note { font-family: var(--font-sans); font-size: 12px; font-weight: 300; color: rgba(245,240,230,0.35); max-width: 200px; line-height: 1.8; text-align: right; flex-shrink: 0; }
+
+/* Horizontal reason rows */
+.why-list { list-style: none; }
+.why-row {
+  display: grid; grid-template-columns: 80px 1fr 1fr;
+  align-items: center; gap: 0;
+  padding: 0 72px;
+  border-bottom: 1px solid rgba(245,240,230,0.06);
+  position: relative; overflow: hidden;
+  transition: background 0.5s ease;
+  cursor: default;
+}
+.why-row::after {
+  content: ''; position: absolute; left: 0; bottom: 0; width: 0; height: 2px;
+  background: linear-gradient(to right, var(--gold), var(--terracotta));
+  transition: width 0.6s var(--ease);
+}
+.why-row:hover { background: rgba(245,240,230,0.12); }
+.why-row:hover::after { width: 100%; }
+
+.why-row-num {
+  font-family: var(--font-serif); font-style: italic;
+  font-size: clamp(3rem,5vw,5.5rem); font-weight: 300;
+  color: rgba(196,150,58,0.55); line-height: 1;
+  padding: 52px 0; user-select: none;
+  transition: color 0.4s ease;
+}
+.why-row:hover .why-row-num { color: rgba(196,150,58,0.9); }
+
+.why-row-title {
+  padding: 52px 48px 52px 32px;
+  border-left: 1px solid rgba(245,240,230,0.06);
+  border-right: 1px solid rgba(245,240,230,0.06);
+}
+.why-row-title h3 {
+  font-family: var(--font-bayer); font-size: clamp(13px,1.5vw,17px);
+  letter-spacing: 0.1em; text-transform: lowercase;
+  color: var(--cream); line-height: 1.2;
+}
+.why-row-title .why-row-accent {
+  display: block; width: 24px; height: 1px;
+  background: var(--terracotta); margin-bottom: 14px;
+  transition: width 0.4s var(--ease);
+}
+.why-row:hover .why-row-accent { width: 48px; background: var(--gold); }
+
+.why-row-body { padding: 52px 0 52px 48px; }
+.why-row-body p {
+  font-family: var(--font-sans); font-size: 15px; font-weight: 300;
+  color: rgba(245,240,230,0.82); line-height: 1.95;
+  transition: color 0.4s ease;
+}
+.why-row:hover .why-row-body p { color: rgba(245,240,230,1); }
+
+/* Closing statement */
+.why-close-wrap {
+  padding: 80px 72px 96px;
+  display: flex; align-items: center; gap: 48px;
+  border-top: 1px solid rgba(196,150,58,0.15);
+}
+.why-close-line { width: 48px; height: 1px; background: var(--gold); flex-shrink: 0; }
+.why-close {
+  font-family: var(--font-serif); font-style: italic; font-weight: 300;
+  font-size: clamp(1.1rem,2.2vw,1.8rem); color: rgba(245,240,230,0.65);
+  line-height: 1.65; max-width: 780px;
+}
+
+@media(max-width:900px){
+  .why-header { padding: 72px 32px 52px; flex-direction: column; align-items: flex-start; gap: 24px; }
+  .why-header-rule, .why-header-note { display: none; }
+  .why-row { grid-template-columns: 56px 1fr; padding: 0 32px; }
+  .why-row-body { display: none; }
+  .why-row-title { padding: 36px 0 36px 24px; border-right: none; }
+  .why-close-wrap { padding: 60px 32px 72px; flex-direction: column; gap: 16px; align-items: flex-start; }
+}
+@media(max-width:580px){
+  .why-row { grid-template-columns: 44px 1fr; padding: 0 24px; }
+  .why-row-num { font-size: clamp(2.2rem,8vw,3.5rem); }
+}
+
+/* ── AERIAL DIVIDER ── */
+.aerial-divider {
+  position: relative; height: 420px; overflow: hidden;
+}
+.aerial-divider img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block; }
+.aerial-divider .aerial-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(20,14,8,0.2), rgba(20,14,8,0.55)); display: flex; align-items: flex-end; padding: 40px 56px; }
+.aerial-divider .aerial-caption { font-family: var(--font-bayer); font-size: 8px; letter-spacing: 0.4em; text-transform: lowercase; color: rgba(245,240,230,0.6); }
+
+/* ── SHALAS ── */
+.shalas-section { background: #4a4038; padding: 100px 48px; }
+.shalas-section .section-eyebrow { display: block; font-family: var(--font-bayer); font-size: 9px; letter-spacing: 0.45em; text-transform: lowercase; color: var(--terracotta); text-align: center; margin-bottom: 16px; }
+.shalas-section h2 { font-family: var(--font-serif); font-size: clamp(2rem,3.5vw,3.2rem); font-style: italic; font-weight: 300; color: var(--cream); text-align: center; margin-bottom: 16px; line-height: 1.15; }
+.shalas-intro { font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: clamp(15px,1.6vw,18px); color: rgba(245,240,230,0.55); text-align: center; max-width: 560px; margin: 0 auto 72px; line-height: 1.75; }
+.shalas-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; max-width: 1100px; margin: 0 auto; }
+.shala-card {
+  position: relative; overflow: hidden;
+  aspect-ratio: 3/4;
+  cursor: default;
+}
+.shala-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.9s var(--ease); }
+.shala-card:hover img { transform: scale(1.06); }
+.shala-card .shala-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(20,14,8,0.92) 0%, rgba(20,14,8,0.25) 55%, rgba(20,14,8,0.1) 100%); }
+.shala-card .shala-info { position: absolute; bottom: 0; left: 0; right: 0; padding: 28px 28px 32px; }
+.shala-name { font-family: var(--font-bayer); font-size: clamp(12px,1.4vw,15px); letter-spacing: 0.08em; text-transform: lowercase; color: var(--cream); display: block; margin-bottom: 6px; }
+.shala-mats { font-family: var(--font-serif); font-style: italic; font-size: clamp(2rem,3vw,3rem); color: var(--terracotta); line-height: 1; display: block; margin-bottom: 4px; }
+.shala-label { font-family: var(--font-bayer); font-size: 7px; letter-spacing: 0.3em; text-transform: lowercase; color: rgba(245,240,230,0.35); }
+@media(max-width:900px){ .shalas-grid { grid-template-columns: 1fr 1fr; } }
+@media(max-width:520px){ .shalas-grid { grid-template-columns: 1fr; } .shala-card { aspect-ratio: 4/3; } }
+
+/* ── WHO IS THIS FOR ── */
+.who-section { background: #6b5c50; padding: 100px 48px; }
+.who-section .section-eyebrow { display: block; font-family: var(--font-bayer); font-size: 9px; letter-spacing: 0.45em; text-transform: lowercase; color: var(--terracotta); text-align: center; margin-bottom: 16px; }
+.who-section h2 { font-family: var(--font-serif); font-size: clamp(2rem,3.5vw,3.2rem); font-style: italic; font-weight: 300; color: var(--cream); text-align: center; margin-bottom: 72px; line-height: 1.15; }
+.who-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; max-width: 1100px; margin: 0 auto; }
+.who-card { overflow: hidden; border: 1px solid rgba(245,240,230,0.07); border-top: none; }
+.who-card-img { width: 100%; aspect-ratio: 3/2; overflow: hidden; }
+.who-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.9s var(--ease); }
+.who-card:hover .who-card-img img { transform: scale(1.05); }
+.who-card-body { padding: 32px 32px 40px; border-top: 2px solid var(--terracotta); }
+.who-card .card-eyebrow { font-family: var(--font-bayer); font-size: 8px; letter-spacing: 0.4em; text-transform: lowercase; color: var(--terracotta); margin-bottom: 12px; display: block; }
+.who-card h3 { font-family: var(--font-serif); font-size: clamp(1.3rem,1.8vw,1.7rem); font-style: italic; font-weight: 300; color: var(--cream); line-height: 1.15; margin-bottom: 14px; }
+.who-card p { font-family: var(--font-sans); font-size: 13px; font-weight: 300; line-height: 1.9; color: rgba(245,240,230,0.58); }
+@media(max-width:900px){ .who-grid { grid-template-columns: 1fr; max-width: 520px; } }
+
+/* ── WHAT'S INCLUDED ── */
+.included-section { background: var(--nearblack); padding: 100px 0; }
+.included-inner { display: grid; grid-template-columns: 1fr 1fr; max-width: 100%; }
+.included-image { position: relative; overflow: hidden; min-height: 560px; }
+.included-image img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block; }
+.included-text { padding: 80px 72px; display: flex; flex-direction: column; justify-content: center; background: var(--nearblack); }
+.included-text .eyebrow { font-family: var(--font-bayer); font-size: 9px; letter-spacing: 0.45em; text-transform: lowercase; color: var(--terracotta); margin-bottom: 20px; display: block; }
+.included-text h2 { font-family: var(--font-serif); font-size: clamp(1.8rem,3vw,2.8rem); font-style: italic; font-weight: 300; color: var(--cream); line-height: 1.2; margin-bottom: 20px; }
+.included-text p { font-family: var(--font-sans); font-size: 14px; font-weight: 300; line-height: 1.9; color: rgba(245,240,230,0.65); margin-bottom: 36px; }
+.included-list { list-style: none; }
+.included-list li { font-family: var(--font-sans); font-size: 14px; font-weight: 300; color: var(--cream); padding: 15px 0; border-bottom: 1px solid rgba(245,240,230,0.1); display: flex; align-items: center; gap: 18px; }
+.included-list li:first-child { border-top: 1px solid rgba(245,240,230,0.1); }
+.included-list li::before { content: ''; display: block; width: 20px; height: 1px; background: var(--terracotta); flex-shrink: 0; }
+@media(max-width:900px){ .included-inner { grid-template-columns: 1fr; } .included-image { min-height: 360px; } .included-text { padding: 60px 32px; } }
+
+/* ── ADD-ONS ── */
+.addons-section { background: #4a4038; padding: 0; }
+.addons-header { padding: 100px 48px 72px; text-align: center; }
+.addons-header .section-eyebrow { display: block; font-family: var(--font-bayer); font-size: 9px; letter-spacing: 0.45em; text-transform: lowercase; color: var(--terracotta); margin-bottom: 16px; }
+.addons-header h2 { font-family: var(--font-serif); font-size: clamp(2rem,3.5vw,3.2rem); font-style: italic; font-weight: 300; color: var(--cream); line-height: 1.15; }
+.addons-grid { display: grid; grid-template-columns: 1fr 1fr; }
+.addon-card {
+  position: relative; overflow: hidden; min-height: 520px;
+  display: flex; flex-direction: column; justify-content: flex-end;
+}
+.addon-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.9s var(--ease); }
+.addon-card:hover img { transform: scale(1.05); }
+.addon-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(20,14,8,0.95) 0%, rgba(20,14,8,0.4) 55%, rgba(20,14,8,0.15) 100%); }
+.addon-content { position: relative; z-index: 1; padding: 48px 52px 56px; }
+.addon-tag { font-family: var(--font-bayer); font-size: 8px; letter-spacing: 0.4em; text-transform: lowercase; color: var(--gold); margin-bottom: 14px; display: block; }
+.addon-content h3 { font-family: var(--font-serif); font-size: clamp(1.6rem,2.5vw,2.4rem); font-style: italic; font-weight: 300; color: var(--cream); line-height: 1.1; margin-bottom: 16px; }
+.addon-content p { font-family: var(--font-sans); font-size: 13.5px; font-weight: 300; line-height: 1.9; color: rgba(245,240,230,0.7); max-width: 380px; }
+.addon-note { font-family: var(--font-bayer); font-size: 8px; letter-spacing: 0.25em; text-transform: lowercase; color: rgba(245,240,230,0.3); margin-top: 16px; display: block; }
+@media(max-width:720px){ .addons-grid { grid-template-columns: 1fr; } .addon-card { min-height: 420px; } }
+
+/* ── HOW TO HOST WITH US ── */
+.how-section { background: var(--sand); padding: 100px 0; }
+.how-title-wrap { text-align: center; padding: 0 48px 72px; }
+.how-section .section-eyebrow { display: block; font-family: var(--font-bayer); font-size: 9px; letter-spacing: 0.45em; text-transform: lowercase; color: var(--terracotta); margin-bottom: 20px; }
+.how-section h2 { font-family: 'Dancing Script', cursive; font-size: clamp(3.5rem,8vw,7.5rem); font-weight: 600; color: var(--espresso); line-height: 1.05; }
+.how-cards { display: grid; grid-template-columns: repeat(4,1fr); gap: 3px; }
+.how-card { background: #D4C4B4; padding: 52px 36px 60px; text-align: center; }
+.how-card .step-label { font-family: var(--font-serif); font-style: italic; font-size: clamp(1.1rem,1.6vw,1.4rem); color: var(--nearblack); display: block; margin-bottom: 32px; font-weight: 400; }
+.how-card ul { list-style: none; }
+.how-card ul li { font-family: var(--font-sans); font-size: 14px; font-weight: 400; color: #fff; line-height: 1; padding: 10px 0; border-bottom: 1px solid rgba(245,240,230,0.25); }
+.how-card ul li:last-child { border-bottom: none; }
+@media(max-width:860px){ .how-cards { grid-template-columns: 1fr 1fr; } }
+@media(max-width:520px){ .how-cards { grid-template-columns: 1fr; } }
+
+/* ── PHOTO STRIP ── */
+.photo-strip { display: flex; height: 360px; overflow: hidden; }
+.photo-strip-item { flex: 1; overflow: hidden; }
+.photo-strip-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.9s var(--ease); }
+.photo-strip-item:hover img { transform: scale(1.04); }
+@media(max-width:720px){ .photo-strip { height: 220px; } }
+
+/* ── CTA ── */
+.cta-section { background: #4a4038; padding: 120px 48px; text-align: center; border-top: 1px solid rgba(196,150,58,0.12); }
+.cta-section .eyebrow { font-family: var(--font-bayer); font-size: 9px; letter-spacing: 0.45em; text-transform: lowercase; color: rgba(245,240,230,0.3); margin-bottom: 24px; display: block; }
+.cta-section h2 { font-family: var(--font-serif); font-size: clamp(2.2rem,4vw,4rem); font-style: italic; font-weight: 300; color: var(--cream); line-height: 1.1; margin-bottom: 20px; }
+.cta-section p { font-family: var(--font-sans); font-size: 14px; font-weight: 300; color: rgba(245,240,230,0.55); margin-bottom: 52px; max-width: 500px; margin-left: auto; margin-right: auto; line-height: 1.9; }
+.cta-btn { display: inline-block; font-family: var(--font-bayer); font-size: 9px; letter-spacing: 0.3em; text-transform: lowercase; text-decoration: none; padding: 18px 52px; border: 1px solid var(--gold); color: var(--cream); transition: background 0.3s, color 0.3s; }
+.cta-btn:hover { background: var(--gold); color: var(--nearblack); }
+
+/* ── FOOTER ── */
+footer { background: var(--nearblack); padding: 48px; text-align: center; border-top: 1px solid rgba(245,240,230,0.05); }
+footer p { font-family: var(--font-bayer); font-size: 8px; letter-spacing: 0.3em; text-transform: lowercase; color: rgba(245,240,230,0.22); }
+
+/* ── FADE UP ── */
+.fade-up { opacity: 0; transform: translateY(28px); transition: opacity 0.9s ease, transform 0.9s ease; }
+.fade-up.visible { opacity: 1; transform: none; }
+.fade-up.delay-1 { transition-delay: 0.1s; }
+.fade-up.delay-2 { transition-delay: 0.2s; }
+.fade-up.delay-3 { transition-delay: 0.3s; }
+.fade-up.delay-4 { transition-delay: 0.4s; }
+
+@media(max-width:600px){
+  .intro-strip, .why-section, .shalas-section, .who-section,
+  .addons-header, .how-section, .cta-section { padding: 72px 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="how-to-book.html" class="nav-logo">
+    <img src="../images/amansala-logo.png" alt="Amansala">
+  </a>
+  <ul class="nav-links">
+    <li><a href="how-to-book.html">Home</a></li>
+    <li><a href="spa.html">Spa</a></li>
+    <li><a href="beach-club.html">Beach Club</a></li>
+    <li><a href="bachelorette.html">Bachelorette</a></li>
+    <li><a href="host-a-retreat.html">Retreats</a></li>
+    <li><a href="blog.html">Journal</a></li>
+  </ul>
+  <a href="https://55903.17hats.com/p#/lcf/bdntrftkcpsxncvxprtrdvfwwntrpcwb" target="_blank" class="nav-book">get in touch</a>
+</nav>
+
+<!-- 1. HERO -->
+<section class="hero">
+  <div class="hero-slides">
+    <div class="hero-slide active" style="background-image:url('chica-shala.webp');background-position:center 30%;"></div>
+    <div class="hero-slide" style="background-image:url('yoga-class.webp');background-position:center 40%;"></div>
+    <div class="hero-slide" style="background-image:url('../mothersday-images/yoga-shala.jpg');"></div>
+    <div class="hero-slide" style="background-image:url('grande-shala.webp');"></div>
+    <div class="hero-slide" style="background-image:url('../mothersday-images/rooftop-fitness.jpg');"></div>
+    <div class="hero-slide" style="background-image:url('heaven-shala.jpeg');"></div>
+    <div class="hero-slide" style="background-image:url('../mothersday-images/yoga-class.jpg');"></div>
+    <div class="hero-slide" style="background-image:url('../mothersday-images/beach-woman.jpg');"></div>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Amansala · Tulum · Mexico</div>
+    <h1>host a retreat</h1>
+    <div class="hero-phrases" id="heroPhrases">
+      <div class="hero-phrase active">Share what you love</div>
+      <div class="hero-phrase">Do what you love and make money</div>
+      <div class="hero-phrase">A win win</div>
+      <div class="hero-phrase">A beautiful place with everything you need</div>
+      <div class="hero-phrase">For an amazing, successful retreat</div>
+    </div>
+    <a href="https://55903.17hats.com/p#/lcf/bdntrftkcpsxncvxprtrdvfwwntrpcwb" target="_blank" class="hero-cta">host your retreat</a>
+  </div>
+  <div class="hero-dots" id="heroDots"></div>
+</section>
+
+<!-- 2. INTRO STRIP -->
+<section class="intro-strip fade-up">
+  <span class="eyebrow">The Amansala Difference</span>
+  <h2 class="intro-headline">we make it easy</h2>
+  <p class="intro-body">Our staff can assist you to curate the perfect experience from start to finish. We're experts at executing successful retreats, allowing you to do what you love and we help with all the rest.</p>
+</section>
+
+<!-- 3. LOCATION -->
+<div class="location-panel fade-up">
+  <div class="location-image">
+    <img src="tulum-beach.jpeg" alt="Amansala beachfront — Tulum, Mexico">
+  </div>
+  <div class="location-text">
+    <span class="eyebrow">the location</span>
+    <h2>One of the world's top 5 beaches</h2>
+    <p>Tulum offers miles of white sandy beaches and turquoise blue Caribbean water. Amansala sits directly on the sand, surrounded by jungle, sky, and sea.</p>
+    <p>Two major international airports in Cancún and Tulum connect directly from most cities worldwide. We coordinate all transfers so your guests arrive effortlessly.</p>
+    <span class="location-tag">tulum · quintana roo · mexico</span>
+  </div>
+</div>
+
+<!-- 4. WHY AMANSALA -->
+<section class="why-section fade-up">
+  <div class="why-header">
+    <div class="why-header-left">
+      <span class="section-eyebrow">why host at amansala</span>
+      <h2>Why do teachers keep coming back<br>over and over again to host with us?</h2>
+    </div>
+    <div class="why-header-rule"></div>
+    <p class="why-header-note">Five reasons retreat leaders keep coming back.</p>
+  </div>
+
+  <ul class="why-list">
+    <li class="why-row fade-up delay-1">
+      <span class="why-row-num">1</span>
+      <div class="why-row-title">
+        <span class="why-row-accent"></span>
+        <h3>Beautiful Beachfront Location</h3>
+      </div>
+      <div class="why-row-body">
+        <p>Tulum is rated one of the top 5 beaches in the world. Miles of white sand and turquoise Caribbean water right outside your door — a setting that sells itself.</p>
+      </div>
+    </li>
+    <li class="why-row fade-up delay-2">
+      <span class="why-row-num">2</span>
+      <div class="why-row-title">
+        <span class="why-row-accent"></span>
+        <h3>Great Healthy Food</h3>
+      </div>
+      <div class="why-row-body">
+        <p>Fresh meals crafted to your group's needs. From the earth to your plate — every dish nourishes, energizes, and delights your guests from morning to night.</p>
+      </div>
+    </li>
+    <li class="why-row fade-up delay-3">
+      <span class="why-row-num">3</span>
+      <div class="why-row-title">
+        <span class="why-row-accent"></span>
+        <h3>Add Ons</h3>
+      </div>
+      <div class="why-row-body">
+        <p>Mayan ruins, cenote swimming, Temazcal ceremonies, sound healing, cacao rituals, mangrove kayaking — Tulum's magic is at your door and we arrange every detail.</p>
+      </div>
+    </li>
+    <li class="why-row fade-up delay-1">
+      <span class="why-row-num">4</span>
+      <div class="why-row-title">
+        <span class="why-row-accent"></span>
+        <h3>Logistics with Ease</h3>
+      </div>
+      <div class="why-row-body">
+        <p>Airport transfers, room coordination, scheduling — we handle all the details so your guests arrive effortlessly and you're never bogged down by logistics.</p>
+      </div>
+    </li>
+    <li class="why-row fade-up delay-2">
+      <span class="why-row-num">5</span>
+      <div class="why-row-title">
+        <span class="why-row-accent"></span>
+        <h3>Amazing Staff</h3>
+      </div>
+      <div class="why-row-body">
+        <p>Our team has hosted retreat leaders from around the world for over two decades. We know how to support you so your retreat runs — and feels — flawlessly.</p>
+      </div>
+    </li>
+  </ul>
+
+  <div class="why-close-wrap fade-up">
+    <div class="why-close-line"></div>
+    <p class="why-close">We know how to host you so you can show up and do what you love without stress.</p>
+  </div>
+</section>
+
+<!-- 5. AERIAL DIVIDER -->
+<div class="aerial-divider fade-up">
+  <img src="../images/drone-resort.jpg" alt="Amansala resort from above">
+  <div class="aerial-overlay">
+    <span class="aerial-caption">amansala eco-chic resort &amp; retreat center · tulum beach</span>
+  </div>
+</div>
+
+<!-- 6. SHALAS -->
+<section class="shalas-section">
+  <span class="section-eyebrow fade-up">practice spaces</span>
+  <h2 class="fade-up">Five extraordinary shalas</h2>
+  <p class="shalas-intro fade-up">From intimate gatherings to large-group immersions — every space opens to the sea, the jungle, or the sky.</p>
+
+  <div class="shalas-grid">
+    <div class="shala-card fade-up delay-1">
+      <img src="../mothersday-images/yoga-shala.jpg" alt="Beachfront Shala">
+      <div class="shala-overlay"></div>
+      <div class="shala-info">
+        <span class="shala-name">Beachfront Shala</span>
+        <span class="shala-label">directly on the Caribbean</span>
+      </div>
+    </div>
+    <div class="shala-card fade-up delay-2">
+      <img src="../mothersday-images/rooftop-fitness.jpg" alt="Rooftop Shala">
+      <div class="shala-overlay"></div>
+      <div class="shala-info">
+        <span class="shala-name">Rooftop Shala</span>
+        <span class="shala-label">panoramic views</span>
+      </div>
+    </div>
+    <div class="shala-card fade-up delay-3">
+      <img src="grande-shala.webp" alt="Grande Shala">
+      <div class="shala-overlay"></div>
+      <div class="shala-info">
+        <span class="shala-name">Grande Shala</span>
+        <span class="shala-label">largest space on property</span>
+      </div>
+    </div>
+    <div class="shala-card fade-up delay-1">
+      <img src="heaven-shala.jpeg" alt="Heaven Shala">
+      <div class="shala-overlay"></div>
+      <div class="shala-info">
+        <span class="shala-name">Heaven Shala</span>
+        <span class="shala-label">serene &amp; secluded</span>
+      </div>
+    </div>
+    <div class="shala-card fade-up delay-2">
+      <img src="chica-shala.webp" alt="Chica Shala">
+      <div class="shala-overlay"></div>
+      <div class="shala-info">
+        <span class="shala-name">Chica Shala</span>
+        <span class="shala-label">garden setting</span>
+      </div>
+    </div>
+    <div class="shala-card fade-up delay-3">
+      <img src="skye-shala.jpg" alt="Skye Shala">
+      <div class="shala-overlay"></div>
+      <div class="shala-info">
+        <span class="shala-name">Skye Shala</span>
+        <span class="shala-label">intimate &amp; elevated</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. WHO IS THIS FOR -->
+<section class="who-section">
+  <span class="section-eyebrow fade-up">who we host</span>
+  <h2 class="fade-up">Is this for you?</h2>
+  <div class="who-grid">
+    <div class="who-card fade-up delay-1">
+      <div class="who-card-img">
+        <img src="ceremony-circle.jpeg" alt="Yoga & Meditation">
+      </div>
+      <div class="who-card-body">
+        <span class="card-eyebrow">movement &amp; mindfulness</span>
+        <h3>Yoga &amp; Meditation Teachers</h3>
+        <p>Lead your community in one of the most iconic yoga settings in the world. Our shalas open directly onto the Caribbean, creating a practice environment that elevates every session.</p>
+      </div>
+    </div>
+    <div class="who-card fade-up delay-2">
+      <div class="who-card-img">
+        <img src="../mothersday-images/group-masks.jpg" alt="Wellness Brands">
+      </div>
+      <div class="who-card-body">
+        <span class="card-eyebrow">brands &amp; coaches</span>
+        <h3>Wellness Brands &amp; Coaches</h3>
+        <p>Deepen client relationships with an immersive off-site experience. Beachfront setting, nourishing food, and spa access provide the perfect container for transformation.</p>
+      </div>
+    </div>
+    <div class="who-card fade-up delay-3">
+      <div class="who-card-img">
+        <img src="corporate-group.jpeg" alt="Corporate Groups">
+      </div>
+      <div class="who-card-body">
+        <span class="card-eyebrow">groups &amp; celebrations</span>
+        <h3>Corporate &amp; Leadership Groups</h3>
+        <p>Retreat from the boardroom to the beach. Whether it's an executive off-site, a team reset, or a bachelorette celebration, we build a custom programme around your needs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. WHAT'S INCLUDED -->
+<section class="included-section">
+  <div class="included-inner">
+    <div class="included-image fade-up">
+      <img src="chica-shala.webp" alt="Amansala yoga shala — Tulum beachfront">
+    </div>
+    <div class="included-text fade-up delay-1">
+      <span class="eyebrow">what we provide</span>
+      <h2>Everything you need to run an exceptional retreat</h2>
+      <p>We handle all logistics and on-the-ground coordination so you can focus entirely on leading your group.</p>
+      <ul class="included-list">
+        <li>Exclusive use of the yoga shala of your choice</li>
+        <li>Daily healthy meals crafted by our culinary team</li>
+        <li>Beachfront accommodation for your group</li>
+        <li>Airport transfers arranged for all participants</li>
+        <li>Spa treatment scheduling &amp; coordination</li>
+        <li>Local excursion coordination &amp; guide connections</li>
+        <li>Dedicated host liaison for the duration of your stay</li>
+        <li>Full AV &amp; setup support for sessions</li>
+        <li>Marketing materials provided after contract signing</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 9. ADD-ONS -->
+<section class="addons-section">
+  <div class="addons-header">
+    <span class="section-eyebrow fade-up">enhance your retreat</span>
+    <h2 class="fade-up">Add-On Offerings</h2>
+  </div>
+  <div class="addons-grid">
+    <div class="addon-card fade-up">
+      <img src="../images/cenote-lagoon.jpg" alt="Adventure Tours — cenote, Mayan ruins">
+      <div class="addon-overlay"></div>
+      <div class="addon-content">
+        <span class="addon-tag">adventure</span>
+        <h3>Adventure Tours</h3>
+        <p>Biking to Mayan ruins, snorkeling in freshwater cenotes, mangrove kayaking, or floating in crystal blue water — we arrange half-day activities with energetic local guides.</p>
+      </div>
+    </div>
+    <div class="addon-card fade-up delay-1">
+      <img src="../mothersday-images/ceremony-hands.jpg" alt="Group Ceremony — Temazcal, cacao">
+      <div class="addon-overlay"></div>
+      <div class="addon-content">
+        <span class="addon-tag">ceremony &amp; ritual</span>
+        <h3>Group Ceremonies</h3>
+        <p>Signature Mayan clay ritual, Temazcal sweat lodge, sound healing, and cacao ceremony. Sacred, powerful, and unforgettable additions to any retreat programme.</p>
+        <span class="addon-note">pre-book for group pricing</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. HOW TO HOST WITH US -->
+<section class="how-section">
+  <div class="how-title-wrap fade-up">
+    <span class="section-eyebrow">the process</span>
+    <h2>How to Host with Us</h2>
+  </div>
+  <div class="how-cards">
+    <div class="how-card fade-up delay-1">
+      <span class="step-label">Step 1</span>
+      <ul>
+        <li>Review the information</li>
+        <li>Get on a call with additional questions</li>
+        <li>Choose your dates</li>
+      </ul>
+    </div>
+    <div class="how-card fade-up delay-2">
+      <span class="step-label">Step 2</span>
+      <ul>
+        <li>Once dates are chosen</li>
+        <li>We send a contract</li>
+        <li>Sign the contract</li>
+      </ul>
+    </div>
+    <div class="how-card fade-up delay-3">
+      <span class="step-label">Step 3</span>
+      <ul>
+        <li>Once contract is signed</li>
+        <li>Pay deposit of $2,500 USD</li>
+        <li>We send you a room list</li>
+        <li>We send you marketing materials</li>
+      </ul>
+    </div>
+    <div class="how-card fade-up delay-4">
+      <span class="step-label">Step 4</span>
+      <ul>
+        <li>Start promoting</li>
+        <li>Start filling in your room list</li>
+        <li>6 weeks prior pay balance in full</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 11. PHOTO STRIP -->
+<div class="photo-strip">
+  <div class="photo-strip-item">
+    <img src="../mothersday-images/spa-massage.jpg" alt="Spa">
+  </div>
+  <div class="photo-strip-item">
+    <img src="room-beachfront.jpeg" alt="Accommodation">
+  </div>
+  <div class="photo-strip-item">
+    <img src="../mothersday-images/watermelon.jpg" alt="Food">
+  </div>
+  <div class="photo-strip-item">
+    <img src="../images/mangrove-walkway.jpg" alt="Nature">
+  </div>
+</div>
+
+<!-- 12. CTA -->
+<section class="cta-section fade-up">
+  <span class="eyebrow">amansala · tulum · mexico</span>
+  <h2>Ready to bring your<br>retreat to life?</h2>
+  <p>Tell us about your vision and we'll be in touch within 48 hours to start building your custom proposal.</p>
+  <a href="https://55903.17hats.com/p#/lcf/vhwfzkftpzvcvhbsrfwdtzzttkzstfsn" target="_blank" rel="noopener" class="cta-btn">explore hosting with us</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>&copy; 2026 Amansala &middot; Tulum, Mexico</p>
+</footer>
+
+<script>
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60));
+
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+
+// Hero slideshow
+(function() {
+  const slides = document.querySelectorAll('.hero-slide');
+  const dotsEl = document.getElementById('heroDots');
+  let current = 0;
+
+  // Build dots
+  slides.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'hero-dot' + (i === 0 ? ' active' : '');
+    d.addEventListener('click', () => goTo(i));
+    dotsEl.appendChild(d);
+  });
+
+  function goTo(n) {
+    slides[current].classList.remove('active');
+    dotsEl.children[current].classList.remove('active');
+    current = n;
+    slides[current].classList.add('active');
+    dotsEl.children[current].classList.add('active');
+  }
+
+  setInterval(() => goTo((current + 1) % slides.length), 4500);
+})();
+
+// Hero phrase rotator
+(function() {
+  const phrases = document.querySelectorAll('.hero-phrase');
+  let i = 0;
+  setInterval(() => {
+    phrases[i].classList.remove('active');
+    i = (i + 1) % phrases.length;
+    phrases[i].classList.add('active');
+  }, 2800);
+})();
+</script>
+</body>
+</html>

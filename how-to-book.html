@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stay With Us — Amansala Tulum</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Jost:wght@200;300;400;500&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.cdnfonts.com/css/archetype-bayer-universal" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+:root {
+  --cream: #F5F0E6;
+  --sand: #EDE2D2;
+  --terracotta: #BDA68B;
+  --espresso: #574B3F;
+  --nearblack: #362F28;
+  --gold: #C4963A;
+  --font-bayer: 'Archetype Bayer Universal', 'Futura', sans-serif;
+  --font-serif: 'Cormorant Garamond', serif;
+  --font-sans: 'Jost', sans-serif;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  background: var(--nearblack);
+  color: var(--cream);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28px 48px;
+  transition: background 0.4s, padding 0.4s;
+}
+nav.scrolled {
+  background: rgba(54,47,40,0.96);
+  backdrop-filter: blur(10px);
+  padding: 16px 48px;
+}
+.nav-logo img {
+  height: 44px;
+  width: auto;
+  display: block;
+  filter: brightness(0) invert(1);
+  opacity: 0.9;
+}
+.nav-links {
+  display: flex; gap: 36px; list-style: none; align-items: center;
+}
+.nav-links a {
+  font-family: var(--font-bayer);
+  font-size: 12px; letter-spacing: 0.25em; text-transform: lowercase;
+  color: rgba(245,240,230,0.7); text-decoration: none;
+  transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--cream); }
+.nav-book {
+  font-family: var(--font-bayer);
+  font-size: 9px; letter-spacing: 0.25em; text-transform: lowercase;
+  padding: 9px 22px;
+  border: 1px solid rgba(245,240,230,0.4);
+  color: var(--cream); text-decoration: none;
+  transition: all 0.3s;
+}
+.nav-book:hover { background: var(--cream); color: var(--nearblack); }
+@media(max-width:768px){
+  .nav-links { display: none; }
+  nav { padding: 20px 24px; }
+}
+
+/* ── HERO ── */
+.hero {
+  height: 100vh;
+  min-height: 640px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background: url('../images/resort-aerial.jpg') center/cover no-repeat;
+}
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, rgba(20,14,8,0.55) 0%, rgba(20,14,8,0.78) 100%);
+}
+.hero-content {
+  position: relative; z-index: 2;
+  text-align: center;
+  padding: 0 32px;
+}
+.hero-eyebrow {
+  font-family: var(--font-bayer);
+  font-size: 14px; letter-spacing: 0.5em;
+  color: rgba(245,240,230,0.9);
+  margin-bottom: 36px;
+}
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(3.5rem, 7vw, 6.5rem);
+  font-weight: 400; font-style: italic;
+  color: #ffffff;
+  line-height: 1.05;
+  margin-bottom: 24px;
+  text-shadow: 0 2px 24px rgba(0,0,0,0.35);
+}
+.hero-sub {
+  font-family: var(--font-sans);
+  font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+  font-weight: 300;
+  color: rgba(245,240,230,0.9);
+  max-width: 520px; margin: 0 auto 48px;
+  line-height: 1.8;
+  letter-spacing: 0.02em;
+}
+.hero-rotator {
+  position: relative;
+  height: 6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 48px;
+}
+.hero-phrase {
+  position: absolute;
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4.5vw, 4rem);
+  font-weight: 300;
+  font-style: italic;
+  color: rgba(245,240,230,0.95);
+  letter-spacing: 0.02em;
+  text-align: center;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+  pointer-events: none;
+}
+.hero-phrase.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* font switcher overrides for rotator */
+body.font-bayer .hero-phrase { font-family: var(--font-bayer); font-style: normal; letter-spacing: 0.2em; text-transform: lowercase; }
+body.font-playfair .hero-phrase { font-family: 'Playfair Display', serif; font-style: italic; }
+body.font-jost .hero-phrase { font-family: 'Jost', sans-serif; font-style: normal; font-weight: 200; letter-spacing: 0.14em; text-transform: uppercase; }
+
+.hero-scroll {
+  font-family: var(--font-bayer);
+  font-size: 8px; letter-spacing: 0.4em; text-transform: lowercase;
+  color: rgba(245,240,230,0.5);
+}
+
+/* ── 3 PATHS SECTION ── */
+.paths-section {
+  padding: 0;
+}
+.paths-intro {
+  padding: 96px 48px 72px;
+  text-align: center;
+  background: var(--nearblack);
+}
+.paths-intro-eyebrow {
+  font-family: var(--font-bayer);
+  font-size: 9px; letter-spacing: 0.45em; text-transform: lowercase;
+  color: var(--terracotta); margin-bottom: 20px;
+}
+.paths-intro-headline {
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  font-weight: 300; font-style: italic;
+  color: var(--cream); line-height: 1.2;
+  max-width: 680px; margin: 0 auto;
+}
+
+/* Three path cards */
+.paths-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  height: 92vh;
+  min-height: 640px;
+}
+.path-card {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  text-decoration: none;
+  display: block;
+}
+.path-card-bg {
+  position: absolute; inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.9s cubic-bezier(0.16,1,0.3,1);
+}
+.path-card:hover .path-card-bg { transform: scale(1.06); }
+.path-card-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top,
+    rgba(54,47,40,0.92) 0%,
+    rgba(54,47,40,0.45) 50%,
+    rgba(54,47,40,0.15) 100%);
+  transition: background 0.5s;
+}
+.path-card:hover .path-card-overlay {
+  background: linear-gradient(to top,
+    rgba(54,47,40,0.97) 0%,
+    rgba(54,47,40,0.55) 55%,
+    rgba(54,47,40,0.2) 100%);
+}
+.path-card-content {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 48px 40px 52px;
+  transform: translateY(0);
+}
+.path-card-tag {
+  font-family: var(--font-bayer);
+  font-size: 8px; letter-spacing: 0.45em; text-transform: lowercase;
+  color: var(--terracotta);
+  margin-bottom: 14px;
+  display: block;
+}
+.path-card-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 2.8vw, 2.8rem);
+  font-weight: 300; font-style: italic;
+  color: var(--cream);
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+.path-card-desc {
+  font-family: var(--font-sans);
+  font-size: 0.88rem; font-weight: 300;
+  color: rgba(245,240,230,0.7);
+  line-height: 1.75;
+  margin-bottom: 28px;
+  max-width: 300px;
+}
+.path-card-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-bayer);
+  font-size: 8px; letter-spacing: 0.4em; text-transform: lowercase;
+  color: var(--cream);
+  border-bottom: 1px solid rgba(245,240,230,0.35);
+  padding-bottom: 4px;
+  transition: gap 0.3s, border-color 0.3s;
+}
+.path-card:hover .path-card-cta {
+  gap: 18px;
+  border-color: var(--cream);
+}
+.path-card-cta::after { content: '→'; }
+
+/* divider lines between cards */
+.path-card:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 10%; bottom: 10%;
+  right: 0;
+  width: 1px;
+  background: rgba(245,240,230,0.12);
+  z-index: 2;
+}
+
+/* ── VIDEO SECTION ── */
+.video-section {
+  padding: 110px 48px;
+  background: var(--cream);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+.video-text .eyebrow {
+  font-family: var(--font-bayer);
+  font-size: 9px; letter-spacing: 0.45em; text-transform: lowercase;
+  color: var(--terracotta); margin-bottom: 20px;
+}
+.video-text h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-style: italic; font-weight: 300;
+  color: var(--nearblack);
+  line-height: 1.15; margin-bottom: 20px;
+}
+.video-text p {
+  font-size: 0.95rem; font-weight: 300;
+  color: var(--espresso);
+  line-height: 1.85; max-width: 420px;
+}
+.video-embed {
+  position: relative;
+  padding-bottom: 56.25%;
+  background: var(--nearblack);
+}
+.video-embed iframe {
+  position: absolute;
+  inset: 0; width: 100%; height: 100%;
+  border: none;
+}
+
+/* ── PHILOSOPHY STRIP ── */
+.philosophy-strip {
+  background: var(--espresso);
+  padding: 72px 48px;
+  text-align: center;
+}
+.philosophy-strip p {
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 2.8vw, 2.2rem);
+  font-style: italic; font-weight: 300;
+  color: var(--cream);
+  line-height: 1.6;
+  max-width: 760px;
+  margin: 0 auto;
+}
+.philosophy-strip cite {
+  display: block;
+  margin-top: 20px;
+  font-family: var(--font-bayer);
+  font-size: 8px; letter-spacing: 0.4em;
+  text-transform: lowercase;
+  color: rgba(245,240,230,0.45);
+  font-style: normal;
+}
+
+/* ── BLOG ── */
+.blog-section { background: #4a4038; padding: 100px 48px; }
+.blog-section .section-eyebrow { display: block; font-family: var(--font-bayer); font-size: 9px; letter-spacing: 0.45em; text-transform: lowercase; color: var(--terracotta); text-align: center; margin-bottom: 16px; }
+.blog-section h2 { font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: clamp(2rem,3.5vw,3rem); color: var(--cream); text-align: center; margin-bottom: 64px; line-height: 1.15; }
+.blog-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 3px; max-width: 1200px; margin: 0 auto; }
+.blog-card { background: #3a3028; padding: 52px 48px 56px; display: flex; flex-direction: column; transition: background 0.3s; text-decoration: none; }
+.blog-card:hover { background: #2d2520; }
+.blog-card-tag { font-family: var(--font-bayer); font-size: 8px; letter-spacing: 0.4em; text-transform: lowercase; color: var(--terracotta); margin-bottom: 20px; display: block; }
+.blog-card h3 { font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: clamp(1.4rem,2.2vw,2rem); color: var(--cream); line-height: 1.2; margin-bottom: 20px; }
+.blog-card p { font-family: var(--font-sans); font-size: 14px; font-weight: 300; color: rgba(245,240,230,0.6); line-height: 1.9; flex: 1; margin-bottom: 36px; }
+.blog-card-link { font-family: var(--font-bayer); font-size: 9px; letter-spacing: 0.3em; text-transform: lowercase; color: var(--terracotta); display: flex; align-items: center; gap: 10px; transition: gap 0.3s; }
+.blog-card:hover .blog-card-link { gap: 16px; color: var(--cream); }
+.blog-card-link::after { content: '→'; }
+@media(max-width:960px){ .blog-grid { grid-template-columns: 1fr 1fr; } }
+@media(max-width:600px){ .blog-grid { grid-template-columns: 1fr; } .blog-card { padding: 40px 32px 44px; } }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--nearblack);
+  padding: 48px;
+  text-align: center;
+}
+footer p {
+  font-family: var(--font-bayer);
+  font-size: 8px; letter-spacing: 0.3em; text-transform: lowercase;
+  color: rgba(245,240,230,0.25);
+}
+
+/* ── FONT SWITCHER ── */
+/* Cormorant (default — no class needed) */
+.hero-title {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+}
+.hero-sub {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+body.font-bayer .hero-title {
+  font-family: var(--font-bayer);
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: lowercase;
+}
+body.font-bayer .hero-sub {
+  font-family: var(--font-bayer);
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: lowercase;
+}
+
+body.font-playfair .hero-title {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-weight: 400;
+}
+body.font-playfair .hero-sub {
+  font-family: 'Playfair Display', serif;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+body.font-jost .hero-title {
+  font-family: 'Jost', sans-serif;
+  font-style: normal;
+  font-weight: 200;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+body.font-jost .hero-sub {
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Switcher bar */
+#font-switcher {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px;
+  background: rgba(30,22,16,0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 40px;
+  border: 1px solid rgba(245,240,230,0.1);
+}
+#font-switcher button {
+  font-family: var(--font-bayer);
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  text-transform: lowercase;
+  background: none;
+  border: none;
+  color: rgba(245,240,230,0.55);
+  cursor: pointer;
+  padding: 7px 16px;
+  border-radius: 30px;
+  transition: color 0.25s, background 0.25s;
+  white-space: nowrap;
+}
+#font-switcher button:hover {
+  color: var(--cream);
+}
+#font-switcher button.active {
+  background: var(--terracotta);
+  color: var(--nearblack);
+}
+
+/* ── FADE UP ── */
+.fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.9s ease, transform 0.9s ease; }
+.fade-up.visible { opacity: 1; transform: none; }
+
+/* ── RESPONSIVE ── */
+@media(max-width: 900px) {
+  .paths-grid { grid-template-columns: 1fr; height: auto; min-height: unset; }
+  .path-card { height: 75vh; min-height: 480px; }
+  .path-card:not(:last-child)::after { display: none; }
+  .video-section { grid-template-columns: 1fr; gap: 48px; padding: 72px 32px; }
+  .paths-intro { padding: 72px 32px 56px; }
+  .philosophy-strip { padding: 60px 32px; }
+  .about-grid { grid-template-columns: 1fr !important; gap: 48px !important; padding: 72px 32px !important; }
+}
+@media(max-width: 600px) {
+  .path-card-content { padding: 36px 28px 40px; }
+  .path-card { height: 85vw; min-height: 380px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="index.html" class="nav-logo">
+    <img src="../images/amansala-logo.png" alt="Amansala">
+  </a>
+  <ul class="nav-links">
+    <li><a href="#">About</a></li>
+    <li><a href="#">Rooms</a></li>
+    <li><a href="spa.html">Spa</a></li>
+    <li><a href="beach-club.html">Beach Club</a></li>
+    <li><a href="bachelorette.html">Bachelorette</a></li>
+    <li><a href="#">Tulum</a></li>
+    <li><a href="blog.html">Blog</a></li>
+  </ul>
+  <a href="our-retreats.html" class="nav-book">book now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Amansala · Tulum · Mexico</div>
+    <div class="hero-rotator" id="heroRotator">
+      <span class="hero-phrase active">Made for real people</span>
+      <span class="hero-phrase">by a real person</span>
+      <span class="hero-phrase">for those seeking a real experience</span>
+      <span class="hero-phrase">Barefoot luxury.</span>
+      <span class="hero-phrase">Eco-chic style.</span>
+    </div>
+    <div class="hero-scroll">scroll to explore ↓</div>
+  </div>
+</section>
+
+<!-- INTRO -->
+<div class="paths-intro fade-up">
+  <div class="paths-intro-eyebrow">how to stay</div>
+  <h2 class="paths-intro-headline">How to Stay with Us</h2>
+</div>
+
+<!-- 3 PATHS -->
+<div class="paths-grid">
+
+  <!-- 1: Host a Retreat -->
+  <a href="host-a-retreat.html" class="path-card">
+    <div class="path-card-bg" style="background-image:url('ceremony-circle.jpeg');background-position:center center;"></div>
+    <div class="path-card-overlay"></div>
+    <div class="path-card-content">
+      <span class="path-card-tag">private program</span>
+      <div class="path-card-title">Host a<br>Retreat</div>
+      <p class="path-card-desc">Bring your vision to life at Amansala. We partner with teachers, brands, and organisations to create bespoke retreat experiences on the beach.</p>
+      <span class="path-card-cta">get in touch</span>
+    </div>
+  </a>
+
+  <!-- 2: Book a Room -->
+  <a href="rooms.html" class="path-card">
+    <div class="path-card-bg" style="background-image:url('room-beachfront.jpeg')"></div>
+    <div class="path-card-overlay"></div>
+    <div class="path-card-content">
+      <span class="path-card-tag">independent stay</span>
+      <div class="path-card-title">Book<br>a Room</div>
+      <p class="path-card-desc">Stay at Amansala on your own terms. Choose your dates, choose your room, and let Tulum do the rest. Barefoot luxury from day one.</p>
+      <span class="path-card-cta">see rooms</span>
+    </div>
+  </a>
+
+  <!-- 3: Join a Retreat -->
+  <a href="restore-renew.html" class="path-card">
+    <div class="path-card-bg" style="background-image:url('../mothersday-images/yoga-class.jpg')"></div>
+    <div class="path-card-overlay"></div>
+    <div class="path-card-content">
+      <span class="path-card-tag">guided program</span>
+      <div class="path-card-title">Join a<br>Retreat</div>
+      <p class="path-card-desc">Step into a fully structured week of yoga, fitness, spa treatments, healthy food, and community. All you do is show up.</p>
+      <span class="path-card-cta">explore retreats</span>
+    </div>
+  </a>
+
+</div>
+
+<!-- ABOUT SECTION -->
+<section class="fade-up" style="background:var(--cream);padding:110px 48px;">
+  <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;">
+
+    <!-- Text -->
+    <div>
+      <div style="font-family:var(--font-bayer);font-size:9px;letter-spacing:0.45em;text-transform:lowercase;color:var(--terracotta);margin-bottom:24px;">amansala · since 2001</div>
+      <h2 style="font-family:var(--font-serif);font-size:clamp(2rem,3.5vw,3.2rem);font-style:italic;font-weight:300;color:var(--nearblack);line-height:1.15;margin-bottom:32px;">The perfect blend of<br>authenticity and comfort</h2>
+      <div style="width:48px;height:1px;background:var(--terracotta);margin-bottom:36px;"></div>
+      <p style="font-family:var(--font-sans);font-size:0.97rem;font-weight:300;color:var(--espresso);line-height:1.95;margin-bottom:20px;">What started as a 4-room pop-up has become one of the most iconic beachfront resorts in Tulum, Mexico. Renowned for its wabi-sabi design using organic materials, we provide guests with an authentic, rejuvenating experience at our Tulum eco-resort.</p>
+      <p style="font-family:var(--font-sans);font-size:0.97rem;font-weight:300;color:var(--espresso);line-height:1.95;margin-bottom:20px;">Whether you join one of our in-house yoga or wellness retreats or book a room, you will find community and a place you want to revisit again and again.</p>
+      <p style="font-family:var(--font-sans);font-size:0.97rem;font-weight:300;color:var(--espresso);line-height:1.95;margin-bottom:28px;">It is recognized for its eco-chic accommodations, yoga retreat, spa, massage and fitness classes. It is a perfect blend of authenticity and comfort.</p>
+    </div>
+
+    <!-- Location Image -->
+    <div style="position:relative;">
+      <img src="../images/drone-overhead.jpg" alt="Amansala location — Tulum beachfront" style="width:100%;aspect-ratio:4/5;object-fit:cover;display:block;">
+      <div style="position:absolute;bottom:0;left:0;right:0;padding:20px 24px;background:linear-gradient(to top,rgba(54,47,40,0.75),transparent);">
+        <div style="font-family:var(--font-bayer);font-size:8px;letter-spacing:0.35em;text-transform:lowercase;color:rgba(245,240,230,0.8);">tulum · quintana roo · mexico</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- VIDEO SECTION -->
+<section style="background:var(--nearblack);padding:110px 48px;">
+  <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;" class="fade-up">
+    <div>
+      <div style="font-family:var(--font-bayer);font-size:9px;letter-spacing:0.45em;text-transform:lowercase;color:var(--terracotta);margin-bottom:20px;">the amansala story</div>
+      <h2 style="font-family:var(--font-serif);font-size:clamp(2rem,3.5vw,3rem);font-style:italic;font-weight:300;color:var(--cream);line-height:1.15;margin-bottom:20px;">Two decades of barefoot luxury on the Caribbean Sea</h2>
+      <p style="font-size:0.95rem;font-weight:300;color:rgba(245,240,230,0.65);line-height:1.85;">Amansala has been a destination for those who seek something real — a place to disconnect from the noise and reconnect to what matters. Nestled on a wild stretch of Tulum beach, it has been a home away from home for thousands of guests since 2001.</p>
+    </div>
+    <div style="position:relative;padding-bottom:56.25%;background:#1a1714;">
+      <!-- Replace VIDEO_ID with the actual YouTube or Vimeo ID -->
+      <iframe style="position:absolute;inset:0;width:100%;height:100%;border:none;" src="https://www.youtube.com/embed/szUdl-z__E8" allow="autoplay; encrypted-media" allowfullscreen title="Amansala story"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY STRIP -->
+<div class="philosophy-strip fade-up">
+  <p>Simple yet stylish, with just the right amount of chic.<br>We were wellness before wellness was cool.
+    <cite>— Melissa Perlman, Founder</cite>
+  </p>
+</div>
+
+<!-- FROM HUMBLE BEGINNINGS -->
+<section class="fade-up" style="background:var(--nearblack);padding:110px 48px;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div style="font-family:var(--font-bayer);font-size:9px;letter-spacing:0.45em;text-transform:lowercase;color:var(--terracotta);text-align:center;margin-bottom:16px;">our story</div>
+    <h2 style="font-family:var(--font-serif);font-size:clamp(2rem,3.5vw,3.2rem);font-style:italic;font-weight:300;color:var(--cream);text-align:center;line-height:1.15;margin-bottom:72px;">From humble beginnings to today</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;">
+      <!-- Melissa in white dress — the original building -->
+      <div style="position:relative;overflow:hidden;height:375px;max-height:375px;">
+        <img src="melissa-building.webp" alt="Melissa Perlman — the original Amansala" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;">
+        <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(20,14,8,0.75),rgba(20,14,8,0.05));display:flex;align-items:flex-end;padding:36px 40px;">
+          <div>
+            <span style="font-family:var(--font-serif);font-size:clamp(1rem,1.8vw,1.4rem);font-weight:400;color:var(--terracotta);display:block;margin-bottom:6px;">2001</span>
+            <span style="font-family:var(--font-serif);font-style:italic;font-size:clamp(1.2rem,2vw,1.8rem);color:var(--cream);line-height:1.2;">Four rooms.<br>A wild stretch of beach.</span>
+          </div>
+        </div>
+      </div>
+      <!-- Drone shot today -->
+      <div style="position:relative;overflow:hidden;height:375px;max-height:375px;">
+        <img src="../images/drone-overhead.jpg" alt="Amansala today — aerial view" style="width:100%;height:100%;object-fit:cover;display:block;">
+        <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(20,14,8,0.75),rgba(20,14,8,0.05));display:flex;align-items:flex-end;padding:36px 40px;">
+          <div>
+            <span style="font-family:var(--font-serif);font-size:clamp(1rem,1.8vw,1.4rem);font-weight:400;color:var(--terracotta);display:block;margin-bottom:6px;">2026</span>
+            <span style="font-family:var(--font-serif);font-style:italic;font-size:clamp(1.2rem,2vw,1.8rem);color:var(--cream);line-height:1.2;">Over two decades<br>on the Caribbean.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p style="font-family:var(--font-sans);font-size:14px;font-weight:300;color:rgba(245,240,230,0.55);text-align:center;max-width:640px;margin:52px auto 0;line-height:1.95;">What started as a 4-room pop-up in 2001 has grown into one of Tulum's most beloved beachfront resorts — while staying true to the vision that started it all.</p>
+  </div>
+</section>
+
+<!-- MAP SECTION -->
+<section class="fade-up" style="background:var(--espresso);padding:0;">
+  <div style="display:grid;grid-template-columns:1fr 1fr;">
+    <!-- Illustrated Map -->
+    <div style="position:relative;min-height:480px;overflow:hidden;">
+      <img src="amansala-map.webp" alt="Amansala location map — Tulum beach" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;">
+    </div>
+    <!-- Location info -->
+    <div style="padding:80px 64px;display:flex;flex-direction:column;justify-content:center;">
+      <span style="font-family:var(--font-bayer);font-size:9px;letter-spacing:0.45em;text-transform:lowercase;color:var(--terracotta);margin-bottom:20px;display:block;">find us</span>
+      <h2 style="font-family:var(--font-serif);font-size:clamp(1.8rem,3vw,2.8rem);font-style:italic;font-weight:300;color:var(--cream);line-height:1.2;margin-bottom:28px;">On the most beautiful<br>stretch of Tulum beach</h2>
+      <p style="font-family:var(--font-sans);font-size:14px;font-weight:300;color:rgba(245,240,230,0.6);line-height:1.9;margin-bottom:32px;">Carretera Tulum-Boca Paila km 7<br>Tulum, Quintana Roo, Mexico<br><br>45 minutes from Tulum International Airport<br>2 hours from Cancún International Airport</p>
+      <a href="https://maps.google.com/?q=Amansala+Tulum" target="_blank" style="display:inline-block;font-family:var(--font-bayer);font-size:9px;letter-spacing:0.3em;text-transform:lowercase;padding:13px 32px;border:1px solid rgba(245,240,230,0.35);color:var(--cream);text-decoration:none;transition:all 0.3s;width:fit-content;">get directions</a>
+    </div>
+  </div>
+</section>
+
+<!-- FONT SWITCHER -->
+<div id="font-switcher">
+  <button data-font="" class="active">Cormorant</button>
+  <button data-font="font-bayer">Bayer</button>
+  <button data-font="font-playfair">Playfair</button>
+  <button data-font="font-jost">Jost</button>
+</div>
+
+<!-- BLOG CTA -->
+<section class="blog-section fade-up" id="blog">
+  <span class="section-eyebrow">from the journal</span>
+  <h2>Read before you go</h2>
+  <p style="font-family:var(--font-sans);font-size:15px;font-weight:300;color:rgba(245,240,230,0.6);text-align:center;max-width:520px;margin:0 auto 48px;line-height:1.9;">Travel guides, retreat inspiration, and stories from Tulum — everything you need to plan your stay.</p>
+  <div style="text-align:center;">
+    <a href="blog.html" style="display:inline-block;font-family:var(--font-bayer);font-size:10px;letter-spacing:0.3em;text-transform:lowercase;padding:16px 48px;border:1px solid rgba(245,240,230,0.4);color:var(--cream);text-decoration:none;transition:all 0.3s;" onmouseover="this.style.background='var(--cream)';this.style.color='var(--nearblack)';" onmouseout="this.style.background='';this.style.color='var(--cream)';">visit the journal →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>&copy; 2026 Amansala · Tulum, Mexico</p>
+</footer>
+
+<script>
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60));
+
+// Hero phrase rotator
+const phrases = document.querySelectorAll('.hero-phrase');
+let current = 0;
+setInterval(() => {
+  phrases[current].classList.remove('active');
+  current = (current + 1) % phrases.length;
+  phrases[current].classList.add('active');
+}, 2400);
+
+// Font switcher
+const fontBtns = document.querySelectorAll('#font-switcher button');
+const fontClasses = ['font-bayer','font-playfair','font-jost'];
+fontBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    fontClasses.forEach(c => document.body.classList.remove(c));
+    if (btn.dataset.font) document.body.classList.add(btn.dataset.font);
+    fontBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

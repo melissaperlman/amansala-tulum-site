@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Journal — Amansala Tulum</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.cdnfonts.com/css/archetype-bayer-universal" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Jost', sans-serif; font-weight: 300; background: #4a4038; color: #F5F0E6; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+
+:root {
+  --cream: #F5F0E6; --sand: #EDE2D2; --terracotta: #BDA68B;
+  --espresso: #574B3F; --nearblack: #362F28; --gold: #C4963A;
+  --font-bayer: 'Archetype Bayer Universal', sans-serif;
+  --font-serif: 'Cormorant Garamond', serif;
+  --font-sans: 'Jost', sans-serif;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ── NAV ── */
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 28px 48px; transition: background 0.4s, padding 0.4s; }
+nav.scrolled { background: rgba(74,64,56,0.96); backdrop-filter: blur(10px); padding: 16px 48px; }
+.nav-logo img { height: 44px; width: auto; display: block; filter: brightness(0) invert(1); opacity: 0.9; }
+.nav-links { display: flex; gap: 32px; list-style: none; align-items: center; }
+.nav-links a { font-family: var(--font-bayer); font-size: 15px; letter-spacing: 0.2em; text-transform: lowercase; color: rgba(245,240,230,0.85); text-decoration: none; transition: color 0.3s; }
+.nav-links a:hover { color: var(--cream); }
+.nav-book { font-family: var(--font-bayer); font-size: 13px; letter-spacing: 0.18em; text-transform: lowercase; padding: 9px 22px; border: 1px solid rgba(245,240,230,0.4); color: var(--cream); text-decoration: none; transition: all 0.3s; }
+.nav-book:hover { background: var(--cream); color: var(--nearblack); }
+@media(max-width:900px){ .nav-links { display: none; } nav { padding: 20px 24px; } }
+
+/* ── PAGE HEADER ── */
+.page-header { padding: 160px 48px 80px; text-align: center; border-bottom: 1px solid rgba(196,150,58,0.15); }
+.page-header .eyebrow { font-family: var(--font-bayer); font-size: 11px; letter-spacing: 0.5em; color: var(--terracotta); display: block; margin-bottom: 20px; }
+.page-header h1 { font-family: var(--font-bayer); font-size: clamp(2.8rem,6vw,6rem); font-weight: 200; letter-spacing: 0.08em; text-transform: lowercase; color: var(--cream); line-height: 0.95; margin-bottom: 24px; }
+.page-header .tagline { font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: clamp(16px,1.8vw,21px); color: rgba(245,240,230,0.6); max-width: 580px; margin: 0 auto; line-height: 1.7; }
+
+/* ── BLOG GRID ── */
+.blog-section { padding: 80px 48px 120px; max-width: 1300px; margin: 0 auto; }
+.blog-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 3px; }
+.blog-card { background: #3a3028; padding: 48px 40px 52px; display: flex; flex-direction: column; text-decoration: none; transition: background 0.3s; }
+.blog-card:hover { background: #2d2520; }
+.blog-card-tag { font-family: var(--font-bayer); font-size: 8px; letter-spacing: 0.4em; text-transform: lowercase; color: var(--terracotta); margin-bottom: 18px; display: block; }
+.blog-card h3 { font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: clamp(1.3rem,1.9vw,1.8rem); color: var(--cream); line-height: 1.2; margin-bottom: 0; flex: 1; }
+.blog-card-link { font-family: var(--font-bayer); font-size: 8px; letter-spacing: 0.3em; text-transform: lowercase; color: var(--terracotta); display: flex; align-items: center; gap: 8px; margin-top: 28px; transition: gap 0.3s, color 0.3s; }
+.blog-card:hover .blog-card-link { gap: 14px; color: var(--cream); }
+.blog-card-link::after { content: '→'; }
+
+/* ── FOOTER ── */
+footer { background: var(--nearblack); padding: 48px; text-align: center; border-top: 1px solid rgba(245,240,230,0.05); }
+footer p { font-family: var(--font-bayer); font-size: 8px; letter-spacing: 0.3em; text-transform: lowercase; color: rgba(245,240,230,0.22); }
+
+/* ── FADE UP ── */
+.fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.9s ease, transform 0.9s ease; }
+.fade-up.visible { opacity: 1; transform: none; }
+.fade-up.d1 { transition-delay: 0.05s; }
+.fade-up.d2 { transition-delay: 0.1s; }
+.fade-up.d3 { transition-delay: 0.15s; }
+
+@media(max-width:960px){ .blog-grid { grid-template-columns: 1fr 1fr; } }
+@media(max-width:580px){ .blog-grid { grid-template-columns: 1fr; } .blog-section { padding: 60px 24px 80px; } .page-header { padding: 120px 24px 60px; } }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="how-to-book.html" class="nav-logo">
+    <img src="../images/amansala-logo.png" alt="Amansala">
+  </a>
+  <ul class="nav-links">
+    <li><a href="how-to-book.html">Home</a></li>
+    <li><a href="spa.html">Spa</a></li>
+    <li><a href="beach-club.html">Beach Club</a></li>
+    <li><a href="bachelorette.html">Bachelorette</a></li>
+    <li><a href="host-a-retreat.html">Retreats</a></li>
+    <li><a href="blog.html">Journal</a></li>
+  </ul>
+  <a href="https://55903.17hats.com/p#/lcf/bdntrftkcpsxncvxprtrdvfwwntrpcwb" target="_blank" class="nav-book">book now</a>
+</nav>
+
+<!-- HEADER -->
+<header class="page-header fade-up">
+  <span class="eyebrow">Amansala · Tulum · Mexico</span>
+  <h1>the journal</h1>
+  <p class="tagline">Travel guides, retreat inspiration, and stories from Tulum.</p>
+</header>
+
+<!-- BLOG GRID -->
+<div class="blog-section">
+  <div class="blog-grid">
+    <a href="https://www.amansala.com/blog/a-family-vacation-with-soul-reconnect-recharge-and-make-memories-at-amansala" target="_blank" class="blog-card fade-up d1">
+      <span class="blog-card-tag">family travel</span>
+      <h3>A Family Vacation with Soul: Reconnect, Recharge, and Make Memories at Amansala</h3>
+      <span class="blog-card-link">Read the article</span>
+    </a>
+    <a href="https://www.amansala.com/blog/trade-winter-jacket-for-bikini-tulum-retreat" target="_blank" class="blog-card fade-up d2">
+      <span class="blog-card-tag">wellness retreats · travel</span>
+      <h3>Trade Your Winter Jacket for a Bikini: Your Summer Reset Starts Here</h3>
+      <span class="blog-card-link">Read the article</span>
+    </a>
+    <a href="https://www.amansala.com/blog/best-time-to-visit-tulum" target="_blank" class="blog-card fade-up d3">
+      <span class="blog-card-tag">tulum travel guide</span>
+      <h3>Best Time to Visit Tulum</h3>
+      <span class="blog-card-link">Read the article</span>
+    </a>
+    <a href="https://www.amansala.com/blog/best-time-to-visit-tulum-summer" target="_blank" class="blog-card fade-up d1">
+      <span class="blog-card-tag">summer travel</span>
+      <h3>Why Summer Is the Best Time to Visit Tulum</h3>
+      <span class="blog-card-link">Read the article</span>
+    </a>
+    <a href="https://www.amansala.com/blog/why-companies-are-hosting-leadership-forums-amp-team-building-retreats-in-tulum" target="_blank" class="blog-card fade-up d2">
+      <span class="blog-card-tag">corporate retreats</span>
+      <h3>Why Companies Are Hosting Leadership Forums &amp; Team Building Retreats in Tulum</h3>
+      <span class="blog-card-link">Read the article</span>
+    </a>
+    <a href="https://www.amansala.com/blog/why-remote-teams-are-hosting-in-person-retreats" target="_blank" class="blog-card fade-up d3">
+      <span class="blog-card-tag">corporate retreats · remote work</span>
+      <h3>Why Remote Teams Are Hosting In-Person Retreats</h3>
+      <span class="blog-card-link">Read the article</span>
+    </a>
+    <a href="https://www.amansala.com/blog/corporate-wellness-retreats-in-mexico-why-teams-are-traveling-for-health" target="_blank" class="blog-card fade-up d1">
+      <span class="blog-card-tag">wellness · corporate</span>
+      <h3>Corporate Wellness Retreats in Mexico</h3>
+      <span class="blog-card-link">Read the article</span>
+    </a>
+    <a href="https://www.amansala.com/blog/why-tulum-is-one-of-the-best-solo-travel-destinations-in-the-world" target="_blank" class="blog-card fade-up d2">
+      <span class="blog-card-tag">solo travel</span>
+      <h3>Why Tulum Is One of the Best Solo Travel Destinations in the World</h3>
+      <span class="blog-card-link">Read the article</span>
+    </a>
+    <a href="https://www.amansala.com/blog/bachelorette-planning-tulum" target="_blank" class="blog-card fade-up d3">
+      <span class="blog-card-tag">travel · celebrations</span>
+      <h3>Planning the Best Bachelorette Party in Tulum</h3>
+      <span class="blog-card-link">Read the article</span>
+    </a>
+    <a href="https://www.amansala.com/blog/tulum-beachfront-hotel-buyout" target="_blank" class="blog-card fade-up d1">
+      <span class="blog-card-tag">groups &amp; buyouts</span>
+      <h3>Chi-Ka at Amansala: The Largest Beachfront Hotel Buyout Experience in Tulum</h3>
+      <span class="blog-card-link">Read the article</span>
+    </a>
+    <a href="https://www.amansala.com/blog/is-tulum-safe-heres-an-honest-perspective" target="_blank" class="blog-card fade-up d2">
+      <span class="blog-card-tag">travel guide</span>
+      <h3>Is It Safe to Travel to Tulum Right Now?</h3>
+      <span class="blog-card-link">Read the article</span>
+    </a>
+    <a href="https://www.amansala.com/blog/why-host-a-retreat-at-amansala" target="_blank" class="blog-card fade-up d3">
+      <span class="blog-card-tag">retreat hosting</span>
+      <h3>Why Host a Retreat at Amansala</h3>
+      <span class="blog-card-link">Read the article</span>
+    </a>
+    <a href="https://www.amansala.com/blog/future-of-womens-wellness-peptides" target="_blank" class="blog-card fade-up d1">
+      <span class="blog-card-tag">wellness</span>
+      <h3>The Future of Women's Wellness: Peptides, Performance &amp; the Amansala Way</h3>
+      <span class="blog-card-link">Read the article</span>
+    </a>
+    <a href="https://www.amansala.com/blog/paddle-tennis-tulum" target="_blank" class="blog-card fade-up d2">
+      <span class="blog-card-tag">activities · tulum</span>
+      <h3>Padel Tennis in Tulum: The New Jungle Wellness Trend</h3>
+      <span class="blog-card-link">Read the article</span>
+    </a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>&copy; 2026 Amansala · Tulum, Mexico</p>
+</footer>
+
+<script>
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60));
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, { threshold: 0.06 });
+document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

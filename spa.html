@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spa &amp; Massage — Amansala Tulum</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.cdnfonts.com/css/archetype-bayer-universal" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Jost', sans-serif; font-weight: 300; background: #4a4038; color: #F5F0E6; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+
+:root {
+  --cream: #F5F0E6; --sand: #EDE2D2; --terracotta: #BDA68B;
+  --espresso: #574B3F; --nearblack: #362F28; --gold: #C4963A;
+  --font-bayer: 'Archetype Bayer Universal', sans-serif;
+  --font-serif: 'Cormorant Garamond', serif;
+  --font-sans: 'Jost', sans-serif;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ── NAV ── */
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 28px 48px; transition: background 0.4s, padding 0.4s; }
+nav.scrolled { background: rgba(74,64,56,0.96); backdrop-filter: blur(10px); padding: 16px 48px; }
+.nav-logo img { height: 44px; width: auto; display: block; filter: brightness(0) invert(1); opacity: 0.9; }
+.nav-links { display: flex; gap: 32px; list-style: none; align-items: center; }
+.nav-links a { font-family: var(--font-bayer); font-size: 15px; letter-spacing: 0.2em; text-transform: lowercase; color: rgba(245,240,230,0.85); text-decoration: none; transition: color 0.3s; }
+.nav-links a:hover { color: var(--cream); }
+.nav-book { font-family: var(--font-bayer); font-size: 13px; letter-spacing: 0.18em; text-transform: lowercase; padding: 9px 22px; border: 1px solid rgba(245,240,230,0.4); color: var(--cream); text-decoration: none; transition: all 0.3s; }
+.nav-book:hover { background: var(--cream); color: var(--nearblack); }
+@media(max-width:900px){ .nav-links { display: none; } nav { padding: 20px 24px; } }
+
+/* ── HERO ── */
+.hero { position: relative; height: 90vh; min-height: 580px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.hero-bg { position: absolute; inset: 0; background-image: url('../mothersday-images/spa-massage.jpg'); background-size: cover; background-position: center 30%; transition: transform 0.1s linear; }
+.hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(20,14,8,0.3) 0%, rgba(20,14,8,0.72) 100%); }
+.hero-content { position: relative; z-index: 2; text-align: center; padding: 0 24px; }
+.hero-eyebrow { font-family: var(--font-bayer); font-size: 26px; letter-spacing: 0.35em; color: rgba(245,240,230,0.9); margin-bottom: 24px; display: block; }
+.hero-content h1 { font-family: var(--font-bayer); font-size: clamp(2.8rem,7vw,7.5rem); font-weight: 200; color: var(--cream); letter-spacing: 0.08em; line-height: 0.95; text-transform: lowercase; margin-bottom: 24px; }
+.hero-tagline { font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: clamp(17px,2.2vw,24px); color: rgba(245,240,230,0.78); max-width: 560px; margin: 0 auto 40px; line-height: 1.6; }
+.hero-cta { display: inline-block; font-family: var(--font-bayer); font-size: 9px; letter-spacing: 0.3em; text-transform: lowercase; padding: 14px 36px; border: 1px solid rgba(245,240,230,0.5); color: var(--cream); text-decoration: none; transition: all 0.3s; }
+.hero-cta:hover { background: var(--cream); color: var(--nearblack); }
+
+/* ── PROMO BANNER ── */
+.promo-banner { background: var(--gold); padding: 20px 48px; display: flex; align-items: center; justify-content: center; gap: 20px; }
+.promo-banner p { font-family: var(--font-bayer); font-size: 15px; letter-spacing: 0.2em; text-transform: lowercase; color: var(--nearblack); text-align: center; line-height: 1.7; }
+.promo-banner strong { font-weight: 500; }
+
+/* ── INTRO ── */
+.intro-section { background: #4a4038; padding: 100px 48px; text-align: center; border-bottom: 1px solid rgba(196,150,58,0.12); }
+.intro-section .eyebrow { font-family: var(--font-bayer); font-size: 16px; letter-spacing: 0.35em; color: var(--terracotta); display: block; margin-bottom: 20px; }
+.intro-section h2 { font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: clamp(2rem,4vw,3.8rem); color: var(--cream); line-height: 1.1; margin-bottom: 28px; }
+.intro-section p { font-family: var(--font-sans); font-size: clamp(15px,1.6vw,18px); font-weight: 300; color: rgba(245,240,230,0.68); max-width: 680px; margin: 0 auto; line-height: 1.95; }
+
+/* ── TREATMENTS ── */
+.treatments-section { background: var(--nearblack); padding: 100px 48px; }
+.treatments-section .section-eyebrow { display: block; font-family: var(--font-bayer); font-size: 9px; letter-spacing: 0.45em; text-transform: lowercase; color: var(--terracotta); text-align: center; margin-bottom: 16px; }
+.treatments-section h2 { font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: clamp(2rem,3.5vw,3.2rem); color: var(--cream); text-align: center; margin-bottom: 72px; line-height: 1.15; }
+.treatments-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 2px; max-width: 1200px; margin: 0 auto; }
+.treatment-card { background: #2d2520; padding: 40px 32px 48px; border-top: 2px solid var(--terracotta); transition: background 0.3s; }
+.treatment-card:hover { background: #3a3028; }
+.treatment-num { font-family: var(--font-bayer); font-size: 8px; letter-spacing: 0.25em; color: var(--terracotta); margin-bottom: 16px; display: block; }
+.treatment-card h3 { font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: clamp(1.1rem,1.6vw,1.4rem); color: var(--cream); line-height: 1.2; margin-bottom: 14px; }
+.treatment-card p { font-family: var(--font-sans); font-size: 13px; font-weight: 300; line-height: 1.9; color: rgba(245,240,230,0.55); }
+@media(max-width:1000px){ .treatments-grid { grid-template-columns: repeat(2,1fr); } }
+@media(max-width:520px){ .treatments-grid { grid-template-columns: 1fr; } }
+
+/* ── IMAGE DIVIDER ── */
+.image-divider { position: relative; height: 480px; overflow: hidden; }
+.image-divider img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; display: block; }
+.image-divider-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(20,14,8,0.15), rgba(20,14,8,0.55)); display: flex; align-items: center; justify-content: center; }
+.image-divider-quote { font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: clamp(1.4rem,3vw,2.8rem); color: var(--cream); text-align: center; max-width: 700px; padding: 0 48px; line-height: 1.5; }
+
+/* ── RITUALS ── */
+.rituals-section { background: #3a3028; padding: 100px 48px; }
+.rituals-section .section-eyebrow { display: block; font-family: var(--font-bayer); font-size: 9px; letter-spacing: 0.45em; text-transform: lowercase; color: var(--terracotta); text-align: center; margin-bottom: 16px; }
+.rituals-section h2 { font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: clamp(2rem,3.5vw,3.2rem); color: var(--cream); text-align: center; margin-bottom: 72px; line-height: 1.15; }
+.rituals-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 3px; max-width: 1000px; margin: 0 auto; }
+.ritual-card { position: relative; overflow: hidden; min-height: 340px; display: flex; flex-direction: column; justify-content: flex-end; }
+.ritual-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1s var(--ease); }
+.ritual-card:hover img { transform: scale(1.05); }
+.ritual-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(20,14,8,0.95) 0%, rgba(20,14,8,0.3) 60%); }
+.ritual-content { position: relative; z-index: 2; padding: 32px 36px 40px; }
+.ritual-tag { font-family: var(--font-bayer); font-size: 8px; letter-spacing: 0.4em; text-transform: lowercase; color: var(--terracotta); display: block; margin-bottom: 10px; }
+.ritual-content h3 { font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: clamp(1.3rem,2vw,1.8rem); color: var(--cream); line-height: 1.15; margin-bottom: 10px; }
+.ritual-content p { font-family: var(--font-sans); font-size: 13px; font-weight: 300; color: rgba(245,240,230,0.65); line-height: 1.8; }
+@media(max-width:680px){ .rituals-grid { grid-template-columns: 1fr; } .ritual-card { min-height: 280px; } }
+
+/* ── THERAPISTS ── */
+.therapists-section { background: #4a4038; padding: 100px 48px; }
+.therapists-section .section-eyebrow { display: block; font-family: var(--font-bayer); font-size: 9px; letter-spacing: 0.45em; text-transform: lowercase; color: var(--terracotta); text-align: center; margin-bottom: 16px; }
+.therapists-section h2 { font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: clamp(2rem,3.5vw,3.2rem); color: var(--cream); text-align: center; margin-bottom: 72px; line-height: 1.15; }
+.therapists-grid { display: grid; grid-template-columns: repeat(6,1fr); gap: 2px; max-width: 1100px; margin: 0 auto; }
+.therapist-card { background: #3a3028; padding: 36px 24px 40px; text-align: center; border-top: 1px solid rgba(189,166,139,0.3); transition: background 0.3s; }
+.therapist-card:hover { background: #2d2520; }
+.therapist-initial { font-family: var(--font-serif); font-style: italic; font-size: clamp(2.5rem,3vw,3.5rem); font-weight: 300; color: rgba(196,150,58,0.4); display: block; margin-bottom: 14px; line-height: 1; transition: color 0.3s; }
+.therapist-card:hover .therapist-initial { color: rgba(196,150,58,0.7); }
+.therapist-name { font-family: var(--font-bayer); font-size: 9px; letter-spacing: 0.2em; text-transform: lowercase; color: var(--cream); display: block; margin-bottom: 8px; }
+.therapist-specialty { font-family: var(--font-sans); font-size: 11px; font-weight: 300; color: rgba(245,240,230,0.4); line-height: 1.6; }
+@media(max-width:900px){ .therapists-grid { grid-template-columns: repeat(3,1fr); } }
+@media(max-width:500px){ .therapists-grid { grid-template-columns: repeat(2,1fr); } }
+
+/* ── PRICE LIST ── */
+.prices-section { background: #2d2520; padding: 100px 48px; }
+.prices-section .section-eyebrow { display: block; font-family: var(--font-bayer); font-size: 9px; letter-spacing: 0.45em; text-transform: lowercase; color: var(--terracotta); text-align: center; margin-bottom: 16px; }
+.prices-section h2 { font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: clamp(2rem,3.5vw,3.2rem); color: var(--cream); text-align: center; margin-bottom: 64px; line-height: 1.15; }
+.prices-table { max-width: 780px; margin: 0 auto; }
+.price-row { display: flex; align-items: baseline; justify-content: space-between; padding: 22px 0; border-bottom: 1px solid rgba(245,240,230,0.08); gap: 24px; }
+.price-row:first-child { border-top: 1px solid rgba(245,240,230,0.08); }
+.price-name { font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: clamp(1rem,1.6vw,1.3rem); color: var(--cream); line-height: 1.3; }
+.price-note { font-family: var(--font-sans); font-size: 12px; font-weight: 300; color: rgba(245,240,230,0.4); margin-top: 4px; display: block; }
+.price-amount { font-family: var(--font-bayer); font-size: clamp(13px,1.4vw,16px); letter-spacing: 0.05em; color: var(--gold); white-space: nowrap; flex-shrink: 0; text-align: right; }
+.price-amount span { display: block; font-size: 11px; color: rgba(245,240,230,0.4); letter-spacing: 0.08em; margin-top: 3px; }
+.prices-note { font-family: var(--font-sans); font-size: 13px; font-weight: 300; color: rgba(245,240,230,0.4); text-align: center; margin-top: 40px; line-height: 1.8; }
+@media(max-width:600px){ .prices-section { padding: 72px 24px; } }
+
+/* ── CTA ── */
+.cta-section { background: var(--nearblack); padding: 120px 48px; text-align: center; border-top: 1px solid rgba(196,150,58,0.12); }
+.cta-section .eyebrow { font-family: var(--font-bayer); font-size: 9px; letter-spacing: 0.45em; text-transform: lowercase; color: rgba(245,240,230,0.3); margin-bottom: 24px; display: block; }
+.cta-section h2 { font-family: var(--font-serif); font-size: clamp(2rem,4vw,4rem); font-style: italic; font-weight: 300; color: var(--cream); line-height: 1.1; margin-bottom: 20px; }
+.cta-section p { font-family: var(--font-sans); font-size: 14px; font-weight: 300; color: rgba(245,240,230,0.55); margin-bottom: 52px; max-width: 480px; margin-left: auto; margin-right: auto; line-height: 1.9; }
+.cta-btn { display: inline-block; font-family: var(--font-bayer); font-size: 9px; letter-spacing: 0.3em; text-transform: lowercase; text-decoration: none; padding: 18px 52px; border: 1px solid var(--gold); color: var(--cream); transition: background 0.3s, color 0.3s; }
+.cta-btn:hover { background: var(--gold); color: var(--nearblack); }
+
+/* ── FOOTER ── */
+footer { background: var(--nearblack); padding: 48px; text-align: center; border-top: 1px solid rgba(245,240,230,0.05); }
+footer p { font-family: var(--font-bayer); font-size: 8px; letter-spacing: 0.3em; text-transform: lowercase; color: rgba(245,240,230,0.22); }
+
+/* ── FADE UP ── */
+.fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.9s ease, transform 0.9s ease; }
+.fade-up.visible { opacity: 1; transform: none; }
+.fade-up.d1 { transition-delay: 0.1s; }
+.fade-up.d2 { transition-delay: 0.2s; }
+.fade-up.d3 { transition-delay: 0.3s; }
+.fade-up.d4 { transition-delay: 0.4s; }
+
+@media(max-width:860px){
+  nav { padding: 20px 24px; }
+  .intro-section, .treatments-section, .rituals-section, .therapists-section, .cta-section { padding: 72px 24px; }
+  .promo-banner { padding: 20px 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="how-to-book.html" class="nav-logo">
+    <img src="../images/amansala-logo.png" alt="Amansala">
+  </a>
+  <ul class="nav-links">
+    <li><a href="how-to-book.html">Home</a></li>
+    <li><a href="spa.html">Spa</a></li>
+    <li><a href="beach-club.html">Beach Club</a></li>
+    <li><a href="bachelorette.html">Bachelorette</a></li>
+    <li><a href="host-a-retreat.html">Retreats</a></li>
+    <li><a href="blog.html">Journal</a></li>
+  </ul>
+  <a href="https://55903.17hats.com/p#/lcf/bdntrftkcpsxncvxprtrdvfwwntrpcwb" target="_blank" class="nav-book">book now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="hero-eyebrow">Amansala · Tulum · Mexico</span>
+    <h1>spa &amp; massage</h1>
+    <p class="hero-tagline">Where transformation meets the sea.</p>
+    <a href="#treatments" class="hero-cta">explore treatments</a>
+  </div>
+</section>
+
+<!-- PROMO BANNER -->
+<div class="promo-banner fade-up">
+  <p><strong>Special offer:</strong> Book a massage and enjoy Beach Club access for <strong>$20 USD</strong> <span style="opacity:0.6;">(regular $45 USD)</span></p>
+</div>
+
+<!-- INTRO -->
+<section class="intro-section fade-up">
+  <span class="eyebrow">The Amansala Spa</span>
+  <h2>Relax, Restore &amp; Rejuvenate</h2>
+  <p>Our open-air beachfront spa combines ancient Mayan healing traditions with modern therapeutic techniques. Let the sound of the Caribbean carry you into deep rest while our expert therapists restore your body and spirit.</p>
+</section>
+
+<!-- TREATMENTS -->
+<section class="treatments-section" id="treatments">
+  <span class="section-eyebrow fade-up">spa services</span>
+  <h2 class="fade-up">Our Treatments</h2>
+  <div class="treatments-grid">
+    <div class="treatment-card fade-up d1">
+      <span class="treatment-num">01</span>
+      <h3>Mayan Healing Massage (Sobada)</h3>
+      <p>Traditional Mayan massage releasing tension, supporting digestion, and restoring the body's natural balance through intuitive touch.</p>
+    </div>
+    <div class="treatment-card fade-up d2">
+      <span class="treatment-num">02</span>
+      <h3>Deep Tissue Sports Massage</h3>
+      <p>Therapeutic treatment targeting deep muscle tension and supporting recovery — ideal for athletes, active travelers, and those carrying chronic stress.</p>
+    </div>
+    <div class="treatment-card fade-up d3">
+      <span class="treatment-num">03</span>
+      <h3>Reflexology</h3>
+      <p>Pressure-point foot therapy designed to stimulate balance, improve circulation, and activate the body's own healing response.</p>
+    </div>
+    <div class="treatment-card fade-up d4">
+      <span class="treatment-num">04</span>
+      <h3>Hand, Foot &amp; Scalp Therapy</h3>
+      <p>A deeply calming combined massage that soothes the nervous system and brings the whole body into a state of quiet rest.</p>
+    </div>
+    <div class="treatment-card fade-up d1">
+      <span class="treatment-num">05</span>
+      <h3>Mayan Egg Ritual</h3>
+      <p>An ancient energy-clearing ceremony using eggs as a vessel for intuitive reading and spiritual cleansing of the energetic body.</p>
+    </div>
+    <div class="treatment-card fade-up d2">
+      <span class="treatment-num">06</span>
+      <h3>Natural Facial with Mayan Clay</h3>
+      <p>A gentle, deeply nourishing facial using mineral-rich Mayan clay and botanical extracts to purify, hydrate, and revive the skin.</p>
+    </div>
+    <div class="treatment-card fade-up d3">
+      <span class="treatment-num">07</span>
+      <h3>Crystal Massage</h3>
+      <p>Therapeutic bodywork combined with crystal energy placement — a deeply restorative session for the body and subtle energy fields.</p>
+    </div>
+    <div class="treatment-card fade-up d4">
+      <span class="treatment-num">08</span>
+      <h3>Tarot Card Reading</h3>
+      <p>An intuitive guidance session offering clarity, perspective, and a deeper connection to your own inner knowing.</p>
+    </div>
+  </div>
+</section>
+
+<!-- IMAGE DIVIDER -->
+<div class="image-divider fade-up">
+  <img src="../mothersday-images/face-mask.jpg" alt="Spa at Amansala">
+  <div class="image-divider-overlay">
+    <p class="image-divider-quote">"Ancient Mayan healing traditions, held by the sea."</p>
+  </div>
+</div>
+
+<!-- RITUALS & CEREMONIES -->
+<section class="rituals-section fade-up">
+  <span class="section-eyebrow">deeper experiences</span>
+  <h2>Rituals &amp; Ceremonies</h2>
+  <div class="rituals-grid">
+    <div class="ritual-card fade-up d1">
+      <img src="../mothersday-images/ceremony-hands.jpg" alt="Mayan Temazcal">
+      <div class="ritual-overlay"></div>
+      <div class="ritual-content">
+        <span class="ritual-tag">ceremony</span>
+        <h3>Mayan Temazcal</h3>
+        <p>A traditional sweat lodge ceremony purifying body and spirit through heat, prayer, and sacred plant medicine.</p>
+      </div>
+    </div>
+    <div class="ritual-card fade-up d2">
+      <img src="../mothersday-images/group-masks.jpg" alt="Mayan Clay Ceremony">
+      <div class="ritual-overlay"></div>
+      <div class="ritual-content">
+        <span class="ritual-tag">grounding ritual</span>
+        <h3>Mayan Clay Ceremony</h3>
+        <p>A mineral-rich group ritual where guests are covered in sacred Mayan clay, drawing out toxins and grounding the body deeply.</p>
+      </div>
+    </div>
+    <div class="ritual-card fade-up d3">
+      <img src="ceremony-circle.jpeg" alt="Cacao & Sound Healing">
+      <div class="ritual-overlay"></div>
+      <div class="ritual-content">
+        <span class="ritual-tag">heart opening</span>
+        <h3>Cacao Ceremony &amp; Sound Healing</h3>
+        <p>A heart-opening ritual combining ceremonial cacao with the deep vibration of sound bowls to release and restore.</p>
+      </div>
+    </div>
+    <div class="ritual-card fade-up d4">
+      <img src="ice-bath.jpeg" alt="Breathwork & Ice Bath">
+      <div class="ritual-overlay"></div>
+      <div class="ritual-content">
+        <span class="ritual-tag">nervous system reset</span>
+        <h3>Breathwork &amp; Ice Bath</h3>
+        <p>A powerful nervous system reset combining conscious breathwork with cold immersion — clarity, energy, and presence.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THERAPISTS -->
+<section class="therapists-section fade-up">
+  <span class="section-eyebrow">our healers</span>
+  <h2>Meet the Therapists</h2>
+  <div class="therapists-grid">
+    <div class="therapist-card fade-up d1">
+      <span class="therapist-initial">M</span>
+      <span class="therapist-name">Maria Luisa</span>
+      <span class="therapist-specialty">Mayan Healing &amp; Sobada</span>
+    </div>
+    <div class="therapist-card fade-up d2">
+      <span class="therapist-initial">L</span>
+      <span class="therapist-name">Laura</span>
+      <span class="therapist-specialty">Deep Tissue &amp; Sports</span>
+    </div>
+    <div class="therapist-card fade-up d3">
+      <span class="therapist-initial">G</span>
+      <span class="therapist-name">Gabby</span>
+      <span class="therapist-specialty">Reflexology &amp; Crystals</span>
+    </div>
+    <div class="therapist-card fade-up d4">
+      <span class="therapist-initial">J</span>
+      <span class="therapist-name">Julian</span>
+      <span class="therapist-specialty">Deep Tissue &amp; Breathwork</span>
+    </div>
+    <div class="therapist-card fade-up d1">
+      <span class="therapist-initial">G</span>
+      <span class="therapist-name">Graciela</span>
+      <span class="therapist-specialty">Facials &amp; Clay Rituals</span>
+    </div>
+    <div class="therapist-card fade-up d2">
+      <span class="therapist-initial">E</span>
+      <span class="therapist-name">Eva</span>
+      <span class="therapist-specialty">Tarot &amp; Energy Work</span>
+    </div>
+  </div>
+</section>
+
+<!-- PRICES -->
+<section class="prices-section fade-up">
+  <span class="section-eyebrow">investment</span>
+  <h2>Treatment Prices</h2>
+  <div class="prices-table">
+    <div class="price-row">
+      <div>
+        <span class="price-name">Massage</span>
+        <span class="price-note">60 minutes</span>
+      </div>
+      <div class="price-amount">$95 USD</div>
+    </div>
+    <div class="price-row">
+      <div>
+        <span class="price-name">Mayan Healing Massage (Sobada)</span>
+        <span class="price-note">60 minutes</span>
+      </div>
+      <div class="price-amount">$111 USD</div>
+    </div>
+    <div class="price-row">
+      <div>
+        <span class="price-name">Mayan Healing Massage (Sobada)</span>
+        <span class="price-note">80 minutes</span>
+      </div>
+      <div class="price-amount">$145 USD</div>
+    </div>
+    <div class="price-row">
+      <div>
+        <span class="price-name">Reflexology</span>
+        <span class="price-note">Pressure-point foot therapy</span>
+      </div>
+      <div class="price-amount">$95 USD</div>
+    </div>
+    <div class="price-row">
+      <div>
+        <span class="price-name">Natural Facial with Mayan Clay</span>
+        <span class="price-note">Botanical &amp; mineral treatment</span>
+      </div>
+      <div class="price-amount">$95 USD</div>
+    </div>
+    <div class="price-row">
+      <div>
+        <span class="price-name">Ice Bath</span>
+        <span class="price-note">Price varies by group size</span>
+      </div>
+      <div class="price-amount">from $35 USD</div>
+    </div>
+    <div class="price-row">
+      <div>
+        <span class="price-name">Mayan Clay Ceremony</span>
+        <span class="price-note">Minimum 2 guests</span>
+      </div>
+      <div class="price-amount">$85 USD <span>per person</span></div>
+    </div>
+  </div>
+  <p class="prices-note">All prices in USD · Subject to availability · Advance booking recommended</p>
+</section>
+
+<!-- CTA -->
+<section class="cta-section fade-up">
+  <span class="eyebrow">ready to restore?</span>
+  <h2>Book your treatment</h2>
+  <p>Message us on WhatsApp to reserve your spa experience. Available to resort guests and day visitors alike.</p>
+  <a href="https://wa.me/525592252190" target="_blank" class="cta-btn">book via whatsapp</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>&copy; 2026 Amansala · Tulum, Mexico</p>
+</footer>
+
+<script>
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60));
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, { threshold: 0.06 });
+document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

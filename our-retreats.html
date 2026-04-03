@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Retreats — Amansala Tulum</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.cdnfonts.com/css/archetype-bayer-universal" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Jost', sans-serif; font-weight: 300; background: #4a4038; color: #F5F0E6; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+
+:root {
+  --cream: #F5F0E6; --sand: #EDE2D2; --terracotta: #BDA68B;
+  --espresso: #574B3F; --nearblack: #362F28; --gold: #C4963A;
+  --font-bayer: 'Archetype Bayer Universal', sans-serif;
+  --font-serif: 'Cormorant Garamond', serif;
+  --font-sans: 'Jost', sans-serif;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ── NAV ── */
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 28px 48px; transition: background 0.4s, padding 0.4s; }
+nav.scrolled { background: rgba(74,64,56,0.96); backdrop-filter: blur(10px); padding: 16px 48px; }
+.nav-logo img { height: 44px; width: auto; display: block; filter: brightness(0) invert(1); opacity: 0.9; }
+.nav-back { font-family: var(--font-bayer); font-size: 9px; letter-spacing: 0.28em; text-transform: lowercase; color: rgba(245,240,230,0.6); text-decoration: none; transition: color 0.3s; }
+.nav-back:hover { color: var(--cream); }
+.nav-cta { font-family: var(--font-bayer); font-size: 9px; letter-spacing: 0.25em; text-transform: lowercase; padding: 9px 22px; border: 1px solid rgba(245,240,230,0.4); color: var(--cream); text-decoration: none; transition: all 0.3s; }
+.nav-cta:hover { background: var(--cream); color: var(--nearblack); }
+@media(max-width:768px){ nav { padding: 20px 24px; } nav.scrolled { padding: 14px 24px; } }
+
+/* ── PAGE HEADER ── */
+.page-header { padding: 160px 48px 80px; text-align: center; border-bottom: 1px solid rgba(196,150,58,0.15); }
+.page-header .eyebrow { font-family: var(--font-bayer); font-size: 9px; letter-spacing: 0.5em; text-transform: lowercase; color: var(--terracotta); display: block; margin-bottom: 20px; }
+.page-header h1 { font-family: var(--font-bayer); font-size: clamp(2.8rem,6vw,6rem); font-weight: 200; letter-spacing: 0.08em; text-transform: lowercase; color: var(--cream); line-height: 0.95; margin-bottom: 28px; }
+.page-header .tagline { font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: clamp(16px,2vw,22px); color: rgba(245,240,230,0.72); max-width: 720px; margin: 0 auto; line-height: 1.7; }
+
+/* ── RETREATS GRID ── */
+.retreats-section { padding: 80px 48px 120px; max-width: 1200px; margin: 0 auto; }
+.retreats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+
+/* ── RETREAT CARD ── */
+.retreat-card { position: relative; overflow: hidden; min-height: 680px; display: flex; flex-direction: column; justify-content: flex-end; cursor: pointer; text-decoration: none; }
+.retreat-card-bg { position: absolute; inset: 0; background-size: cover; background-position: center; transition: transform 1.2s var(--ease); }
+.retreat-card:hover .retreat-card-bg { transform: scale(1.05); }
+.retreat-card-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(20,14,8,0.95) 0%, rgba(20,14,8,0.5) 50%, rgba(20,14,8,0.15) 100%); transition: background 0.4s; }
+.retreat-card:hover .retreat-card-overlay { background: linear-gradient(to top, rgba(20,14,8,0.98) 0%, rgba(20,14,8,0.6) 55%, rgba(20,14,8,0.2) 100%); }
+.retreat-card-content { position: relative; z-index: 2; padding: 48px 52px 56px; }
+.retreat-tag { font-family: var(--font-bayer); font-size: 8px; letter-spacing: 0.4em; text-transform: lowercase; color: var(--terracotta); display: block; margin-bottom: 16px; }
+.retreat-card-content h2 { font-family: var(--font-bayer); font-size: clamp(1.8rem,3vw,3rem); font-weight: 200; letter-spacing: 0.06em; text-transform: lowercase; color: var(--cream); line-height: 1; margin-bottom: 16px; }
+.retreat-card-content p { font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: clamp(15px,1.6vw,18px); color: rgba(245,240,230,0.7); line-height: 1.75; max-width: 400px; margin-bottom: 36px; }
+.retreat-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 36px; }
+.retreat-pill { font-family: var(--font-bayer); font-size: 8px; letter-spacing: 0.25em; text-transform: lowercase; padding: 6px 14px; border: 1px solid rgba(189,166,139,0.4); color: rgba(245,240,230,0.65); }
+.retreat-cta { display: inline-block; font-family: var(--font-bayer); font-size: 9px; letter-spacing: 0.3em; text-transform: lowercase; padding: 13px 32px; border: 1px solid rgba(245,240,230,0.45); color: var(--cream); transition: all 0.3s; }
+.retreat-card:hover .retreat-cta { background: var(--cream); color: var(--nearblack); }
+
+/* ── CLOSING STRIP ── */
+.retreats-closing { background: var(--sand); padding: 80px 48px; text-align: center; }
+.retreats-closing p { font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: clamp(1.2rem,2.2vw,2rem); color: var(--espresso); max-width: 700px; margin: 0 auto; line-height: 1.6; }
+
+/* ── FOOTER ── */
+footer { background: var(--nearblack); padding: 48px; text-align: center; border-top: 1px solid rgba(245,240,230,0.05); }
+footer p { font-family: var(--font-bayer); font-size: 8px; letter-spacing: 0.3em; text-transform: lowercase; color: rgba(245,240,230,0.22); }
+
+/* ── FADE UP ── */
+.fade-up { opacity: 0; transform: translateY(28px); transition: opacity 0.9s ease, transform 0.9s ease; }
+.fade-up.visible { opacity: 1; transform: none; }
+.fade-up.delay-1 { transition-delay: 0.15s; }
+
+@media(max-width:860px) {
+  .retreats-grid { grid-template-columns: 1fr; }
+  .retreats-section { padding: 60px 24px 80px; }
+  .page-header { padding: 120px 24px 60px; }
+  .retreat-card { min-height: 520px; }
+  .retreat-card-content { padding: 36px 32px 44px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="how-to-book.html" class="nav-back">← all stays</a>
+  <a href="how-to-book.html" class="nav-logo">
+    <img src="images/amansala-logo.png" alt="Amansala">
+  </a>
+  <a href="https://55903.17hats.com/p#/lcf/bdntrftkcpsxncvxprtrdvfwwntrpcwb" target="_blank" class="nav-cta">book now</a>
+</nav>
+
+<!-- PAGE HEADER -->
+<header class="page-header">
+  <span class="eyebrow">amansala · tulum · mexico</span>
+  <h1>our retreats</h1>
+  <p class="tagline">Reconnect to yourself and nature through a combination of exercise, relaxation, pampering, healthy eating, adventure and like-minded people.</p>
+</header>
+
+<!-- RETREATS -->
+<div class="retreats-section">
+  <div class="retreats-grid">
+
+    <!-- Bikini Bootcamp -->
+    <a href="https://info.bikinibootcamp.com" target="_blank" class="retreat-card fade-up">
+      <div class="retreat-card-bg" style="background-image:url('grande-shala.webp');background-position:center 20%;"></div>
+      <div class="retreat-card-overlay"></div>
+      <div class="retreat-card-content">
+        <span class="retreat-tag">signature program</span>
+        <h2>Bikini<br>Bootcamp</h2>
+        <p>A vacation with a purpose — our iconic week-long program combining fitness, yoga, healthy food, spa treatments, and genuine community on the beach.</p>
+        <div class="retreat-pills">
+          <span class="retreat-pill">fitness</span>
+          <span class="retreat-pill">yoga</span>
+          <span class="retreat-pill">spa</span>
+          <span class="retreat-pill">healthy food</span>
+          <span class="retreat-pill">adventure</span>
+        </div>
+        <span class="retreat-cta">explore program</span>
+      </div>
+    </a>
+
+    <!-- Restore & Renew -->
+    <a href="restore-renew.html" class="retreat-card fade-up delay-1">
+      <div class="retreat-card-bg" style="background-image:url('chica-shala.webp');background-position:center 30%;"></div>
+      <div class="retreat-card-overlay"></div>
+      <div class="retreat-card-content">
+        <span class="retreat-tag">wellness retreat</span>
+        <h2>Restore<br>&amp; Renew</h2>
+        <p>A deeply restorative retreat designed to slow down, let go, and come back to yourself — through gentle movement, meditation, nourishing food, and sacred ceremony.</p>
+        <div class="retreat-pills">
+          <span class="retreat-pill">meditation</span>
+          <span class="retreat-pill">spa</span>
+          <span class="retreat-pill">ceremony</span>
+          <span class="retreat-pill">relaxation</span>
+          <span class="retreat-pill">nature</span>
+        </div>
+        <span class="retreat-cta">explore program</span>
+      </div>
+    </a>
+
+  </div>
+</div>
+
+<!-- CLOSING -->
+<div class="retreats-closing fade-up">
+  <p>"A place where people from all walks come to reconnect to themselves through exercise, meditation, healthy eating, pampering and time to just be."</p>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>&copy; 2026 Amansala · Tulum, Mexico</p>
+</footer>
+
+<script>
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60));
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

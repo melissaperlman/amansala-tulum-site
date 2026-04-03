@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rooms & Villas — Amansala Tulum</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.cdnfonts.com/css/archetype-bayer-universal" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Jost', sans-serif; font-weight: 300; background: #4a4038; color: #F5F0E6; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+
+:root {
+  --cream: #F5F0E6; --sand: #EDE2D2; --terracotta: #BDA68B;
+  --espresso: #574B3F; --nearblack: #362F28; --gold: #C4963A;
+  --font-bayer: 'Archetype Bayer Universal', sans-serif;
+  --font-serif: 'Cormorant Garamond', serif;
+  --font-sans: 'Jost', sans-serif;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ── NAV ── */
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 28px 48px; transition: background 0.4s, padding 0.4s; }
+nav.scrolled { background: rgba(74,64,56,0.96); backdrop-filter: blur(10px); padding: 16px 48px; }
+.nav-logo img { height: 44px; width: auto; display: block; filter: brightness(0) invert(1); opacity: 0.9; }
+.nav-links { display: flex; gap: 32px; list-style: none; align-items: center; }
+.nav-links a { font-family: var(--font-bayer); font-size: 15px; letter-spacing: 0.2em; text-transform: lowercase; color: rgba(245,240,230,0.85); text-decoration: none; transition: color 0.3s; }
+.nav-links a:hover { color: var(--cream); }
+.nav-book { font-family: var(--font-bayer); font-size: 13px; letter-spacing: 0.18em; text-transform: lowercase; padding: 9px 22px; border: 1px solid rgba(245,240,230,0.4); color: var(--cream); text-decoration: none; transition: all 0.3s; }
+.nav-book:hover { background: var(--cream); color: var(--nearblack); }
+@media(max-width:900px){ .nav-links { display: none; } nav { padding: 20px 24px; } }
+
+/* ── HERO ── */
+.hero { position: relative; height: 80vh; min-height: 520px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.hero-slide { position: absolute; inset: 0; }
+.hero-slide img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+.hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(30,22,14,0.25) 0%, rgba(30,22,14,0.7) 100%); z-index: 1; }
+.hero-content { position: relative; z-index: 2; text-align: center; padding: 0 24px; }
+.hero-eyebrow { font-family: var(--font-bayer); font-size: 18px; letter-spacing: 0.35em; color: var(--terracotta); display: block; margin-bottom: 20px; }
+.hero-title { font-family: var(--font-bayer); font-size: clamp(3rem,7vw,7rem); font-weight: 200; letter-spacing: 0.08em; text-transform: lowercase; color: var(--cream); line-height: 0.95; display: block; margin-bottom: 22px; }
+.hero-sub { font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: clamp(16px,1.8vw,22px); color: rgba(245,240,230,0.75); max-width: 580px; margin: 0 auto 40px; line-height: 1.7; }
+.hero-cta { display: inline-block; font-family: var(--font-bayer); font-size: 9px; letter-spacing: 0.3em; text-transform: lowercase; padding: 14px 40px; border: 1px solid rgba(245,240,230,0.45); color: var(--cream); text-decoration: none; transition: all 0.3s; }
+.hero-cta:hover { background: var(--cream); color: var(--nearblack); }
+
+/* ── INTRO STRIP ── */
+.intro-strip { background: #3a3028; padding: 48px; text-align: center; border-bottom: 1px solid rgba(196,150,58,0.15); }
+.intro-strip p { font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: clamp(16px,1.6vw,20px); color: rgba(245,240,230,0.7); max-width: 780px; margin: 0 auto; line-height: 1.85; }
+
+/* ── SECTION HEADER ── */
+.section-header { padding: 80px 48px 48px; text-align: center; }
+.section-header .eyebrow { font-family: var(--font-bayer); font-size: 9px; letter-spacing: 0.5em; text-transform: lowercase; color: var(--terracotta); display: block; margin-bottom: 16px; }
+.section-header h2 { font-family: var(--font-bayer); font-size: clamp(2rem,4vw,4rem); font-weight: 200; letter-spacing: 0.08em; text-transform: lowercase; color: var(--cream); line-height: 1; }
+
+/* ── ROOMS GRID ── */
+.rooms-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; padding: 0 48px 3px; max-width: 1400px; margin: 0 auto; }
+.room-card { background: #3a3028; display: flex; flex-direction: column; overflow: hidden; }
+.room-card-img { width: 100%; height: 260px; object-fit: cover; display: block; transition: transform 1s var(--ease); }
+.room-card:hover .room-card-img { transform: scale(1.04); }
+.room-card-img-wrap { overflow: hidden; }
+.room-card-body { padding: 36px 36px 44px; flex: 1; display: flex; flex-direction: column; }
+.room-tag { font-family: var(--font-bayer); font-size: 8px; letter-spacing: 0.4em; text-transform: lowercase; color: var(--terracotta); display: block; margin-bottom: 14px; }
+.room-card h3 { font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: clamp(1.5rem,2vw,2rem); color: var(--cream); line-height: 1.1; margin-bottom: 14px; }
+.room-card p { font-family: var(--font-sans); font-size: 13px; font-weight: 300; color: rgba(245,240,230,0.6); line-height: 1.85; margin-bottom: 24px; flex: 1; }
+.room-amenities { list-style: none; border-top: 1px solid rgba(196,150,58,0.15); padding-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.room-amenities li { font-family: var(--font-bayer); font-size: 7.5px; letter-spacing: 0.25em; text-transform: lowercase; color: rgba(245,240,230,0.45); }
+.room-amenities li::before { content: '— '; color: var(--gold); }
+
+/* ── BOOK ROOMS CTA ── */
+.book-rooms-bar { background: #2d2520; padding: 60px 48px; text-align: center; margin-top: 3px; }
+.book-rooms-bar p { font-family: var(--font-serif); font-style: italic; font-size: clamp(15px,1.5vw,18px); color: rgba(245,240,230,0.6); margin-bottom: 28px; }
+.btn-gold { display: inline-block; font-family: var(--font-bayer); font-size: 9px; letter-spacing: 0.3em; text-transform: lowercase; padding: 15px 44px; background: var(--gold); color: var(--nearblack); text-decoration: none; transition: opacity 0.3s; }
+.btn-gold:hover { opacity: 0.85; }
+
+/* ── HOUSES ── */
+.houses-section { padding: 100px 48px; max-width: 1300px; margin: 0 auto; }
+.houses-section .section-header { padding: 0 0 60px; text-align: left; }
+.houses-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+.house-card { background: #3a3028; overflow: hidden; }
+.house-card-img-wrap { overflow: hidden; height: 320px; }
+.house-card-img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+.house-card:hover .house-card-img { transform: scale(1.04); }
+.house-card-body { padding: 44px 44px 52px; }
+.house-tag { font-family: var(--font-bayer); font-size: 8px; letter-spacing: 0.4em; text-transform: lowercase; color: var(--terracotta); display: block; margin-bottom: 14px; }
+.house-card h3 { font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: clamp(2rem,3vw,3rem); color: var(--cream); line-height: 1; margin-bottom: 18px; }
+.house-card p { font-family: var(--font-sans); font-size: 14px; font-weight: 300; color: rgba(245,240,230,0.6); line-height: 1.9; margin-bottom: 28px; }
+.house-details { list-style: none; }
+.house-details li { font-family: var(--font-sans); font-size: 13px; font-weight: 300; color: rgba(245,240,230,0.65); padding: 10px 0; border-bottom: 1px solid rgba(245,240,230,0.07); display: flex; gap: 14px; align-items: flex-start; }
+.house-details li:last-child { border-bottom: none; }
+.house-details li::before { content: ''; display: block; width: 16px; min-width: 16px; height: 1px; background: var(--gold); margin-top: 9px; }
+@media(max-width:760px){ .houses-grid { grid-template-columns: 1fr; } }
+
+/* ── BUYOUT ── */
+.buyout-section { background: #2d2520; padding: 100px 48px; }
+.buyout-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; max-width: 1200px; margin: 0 auto; align-items: center; }
+.buyout-img-wrap { overflow: hidden; min-height: 520px; }
+.buyout-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s var(--ease); }
+.buyout-img-wrap:hover img { transform: scale(1.04); }
+.buyout-text { background: #3a3028; padding: 72px 64px; }
+.buyout-text .eyebrow { font-family: var(--font-bayer); font-size: 9px; letter-spacing: 0.5em; text-transform: lowercase; color: var(--terracotta); display: block; margin-bottom: 16px; }
+.buyout-text h2 { font-family: var(--font-bayer); font-size: clamp(2rem,3.5vw,3.5rem); font-weight: 200; letter-spacing: 0.08em; text-transform: lowercase; color: var(--cream); line-height: 1; margin-bottom: 24px; }
+.buyout-text p { font-family: var(--font-sans); font-size: 14px; font-weight: 300; color: rgba(245,240,230,0.6); line-height: 1.95; margin-bottom: 16px; }
+.buyout-list { list-style: none; margin: 28px 0 40px; }
+.buyout-list li { font-family: var(--font-sans); font-size: 13px; font-weight: 300; color: rgba(245,240,230,0.7); padding: 10px 0; border-bottom: 1px solid rgba(245,240,230,0.07); display: flex; gap: 14px; align-items: flex-start; }
+.buyout-list li:last-child { border-bottom: none; }
+.buyout-list li::before { content: ''; display: block; width: 16px; min-width: 16px; height: 1px; background: rgba(196,150,58,0.6); margin-top: 9px; }
+.btn-outline { display: inline-block; font-family: var(--font-bayer); font-size: 9px; letter-spacing: 0.3em; text-transform: lowercase; padding: 14px 40px; border: 1px solid rgba(245,240,230,0.35); color: var(--cream); text-decoration: none; transition: all 0.3s; }
+.btn-outline:hover { background: var(--cream); color: var(--nearblack); }
+@media(max-width:860px){ .buyout-inner { grid-template-columns: 1fr; } .buyout-img-wrap { min-height: 320px; } .buyout-text { padding: 60px 32px; } }
+
+/* ── FOOTER ── */
+footer { background: var(--nearblack); padding: 48px; text-align: center; border-top: 1px solid rgba(245,240,230,0.05); }
+footer p { font-family: var(--font-bayer); font-size: 8px; letter-spacing: 0.3em; text-transform: lowercase; color: rgba(245,240,230,0.22); }
+
+/* ── FADE UP ── */
+.fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.9s ease, transform 0.9s ease; }
+.fade-up.visible { opacity: 1; transform: none; }
+.fade-up.d1 { transition-delay: 0.05s; }
+.fade-up.d2 { transition-delay: 0.12s; }
+.fade-up.d3 { transition-delay: 0.19s; }
+
+@media(max-width:960px){ .rooms-grid { grid-template-columns: 1fr 1fr; padding: 0 24px 3px; } }
+@media(max-width:600px){ .rooms-grid { grid-template-columns: 1fr; } .section-header { padding: 60px 24px 36px; } .houses-section, .buyout-section { padding: 72px 24px; } }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="how-to-book.html" class="nav-logo">
+    <img src="../images/amansala-logo.png" alt="Amansala">
+  </a>
+  <ul class="nav-links">
+    <li><a href="how-to-book.html">Home</a></li>
+    <li><a href="spa.html">Spa</a></li>
+    <li><a href="beach-club.html">Beach Club</a></li>
+    <li><a href="bachelorette.html">Bachelorette</a></li>
+    <li><a href="host-a-retreat.html">Retreats</a></li>
+    <li><a href="blog.html">Journal</a></li>
+  </ul>
+  <a href="https://sky-us1.clock-software.com/spa/pms-wbe/#/hotel/12530" target="_blank" class="nav-book">book a room</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-slide">
+    <img src="garden-king-room.jpg" alt="Amansala rooms">
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="hero-eyebrow">Amansala · Tulum · Mexico</span>
+    <span class="hero-title">rooms &amp; villas</span>
+    <p class="hero-sub">Made with love by local Mayan craftsmen — smooth cement, Mayan stone, and centuries-old wooden columns.</p>
+    <a href="#rooms" class="hero-cta">explore rooms</a>
+  </div>
+</section>
+
+<!-- INTRO -->
+<div class="intro-strip fade-up">
+  <p>Organic cotton sheets, comfortable beds, farm-to-table kitchen, Mayan healing massages, and personalized service. A haven where natural beauty meets style — do your own thing, or join us for a curated retreat blending yoga, fitness, massage, and mindfulness.</p>
+</div>
+
+<!-- ROOMS -->
+<div id="rooms" class="section-header fade-up">
+  <span class="eyebrow">where you sleep</span>
+  <h2>hotel rooms</h2>
+</div>
+
+<div class="rooms-grid">
+
+  <div class="room-card fade-up d1">
+    <div class="room-card-img-wrap">
+      <img class="room-card-img" src="terrace-beachfront-room.jpg" alt="Beachfront Room">
+    </div>
+    <div class="room-card-body">
+      <span class="room-tag">best category</span>
+      <h3>Beachfront Room</h3>
+      <p>Our finest rooms, facing directly to the sea with a large private terrace and unobstructed ocean views. Wake up to the sound of waves.</p>
+      <ul class="room-amenities">
+        <li>King Bed</li>
+        <li>Option: 2 Queens</li>
+        <li>Large Terrace</li>
+        <li>Direct Sea View</li>
+        <li>Private Bathroom</li>
+        <li>Closet</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="room-card fade-up d2">
+    <div class="room-card-img-wrap">
+      <img class="room-card-img" src="room-king.jpeg" alt="Superior Room">
+    </div>
+    <div class="room-card-body">
+      <span class="room-tag">steps to the sea</span>
+      <h3>Superior Room</h3>
+      <p>Not right on the beach but just steps to the sea. Lovely, extra-nice rooms — bright, airy, and beautifully appointed.</p>
+      <ul class="room-amenities">
+        <li>King Bed</li>
+        <li>Private Bathroom</li>
+        <li>Closet</li>
+        <li>Safety Deposit Box</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="room-card fade-up d3">
+    <div class="room-card-img-wrap">
+      <img class="room-card-img" src="standard-room.jpeg" alt="Standard Room">
+    </div>
+    <div class="room-card-body">
+      <span class="room-tag">great value</span>
+      <h3>Standard Room</h3>
+      <p>A lovely large room with king bed — bright, airy, and comfortable. A great base for your Tulum adventure.</p>
+      <ul class="room-amenities">
+        <li>King Bed</li>
+        <li>Option: 2 Queens</li>
+        <li>Private Bathroom</li>
+        <li>Closet</li>
+        <li>Safety Deposit Box</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="room-card fade-up d1">
+    <div class="room-card-img-wrap">
+      <img class="room-card-img" src="garden-king-room.jpg" alt="Garden View Room">
+    </div>
+    <div class="room-card-body">
+      <span class="room-tag">peaceful retreat</span>
+      <h3>Garden View Room</h3>
+      <p>Charming and bright, facing the garden at the back of the property. A tranquil escape surrounded by lush greenery.</p>
+      <ul class="room-amenities">
+        <li>King Bed</li>
+        <li>Garden View</li>
+        <li>Private Bathroom</li>
+        <li>Closet</li>
+        <li>Safety Deposit Box</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="room-card fade-up d2">
+    <div class="room-card-img-wrap">
+      <img class="room-card-img" src="room-double.jpeg" alt="Double Room">
+    </div>
+    <div class="room-card-body">
+      <span class="room-tag">great for sharing</span>
+      <h3>Double Room</h3>
+      <p>A comfortable room with two beds — ideal for friends or sisters sharing a room. Bright, well-appointed, and steps from the beach.</p>
+      <ul class="room-amenities">
+        <li>2 Queen Beds</li>
+        <li>Private Bathroom</li>
+        <li>Closet</li>
+        <li>Safety Deposit Box</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="room-card fade-up d3">
+    <div class="room-card-img-wrap">
+      <img class="room-card-img" src="simple-small-room.jpg" alt="Simple n Small Room">
+    </div>
+    <div class="room-card-body">
+      <span class="room-tag">budget friendly</span>
+      <h3>Simple n Small</h3>
+      <p>Simple and cozy, located at the back of the property. The smart choice if you're on a budget but still want to be at the beach.</p>
+      <ul class="room-amenities">
+        <li>Queen Bed</li>
+        <li>Private Bathroom</li>
+        <li>Closet</li>
+        <li>Safety Deposit Box</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="room-card fade-up d3">
+    <div class="room-card-img-wrap">
+      <img class="room-card-img" src="room-double.jpeg" alt="Triple Room">
+    </div>
+    <div class="room-card-body">
+      <span class="room-tag">groups &amp; families</span>
+      <h3>Triple Room</h3>
+      <p>A large open room with three queen beds — perfect for friends or family traveling together. Bright, airy, and steps to the sea.</p>
+      <ul class="room-amenities">
+        <li>3 Queen Beds</li>
+        <li>3 Closets</li>
+        <li>Large Private Bathroom</li>
+        <li>Open Floor Plan</li>
+        <li>Safety Deposit Box</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<!-- BOOK ROOMS CTA -->
+<div class="book-rooms-bar fade-up">
+  <p>All rooms include full access to the beach club, spa, yoga &amp; fitness programming.</p>
+  <a href="https://sky-us1.clock-software.com/spa/pms-wbe/#/hotel/12530" target="_blank" class="btn-gold">check availability &amp; book</a>
+</div>
+
+<!-- HOUSES -->
+<section class="houses-section">
+  <div class="section-header fade-up">
+    <span class="eyebrow">private villas</span>
+    <h2>book a house</h2>
+    <p style="font-family:var(--font-serif);font-style:italic;font-size:clamp(15px,1.5vw,19px);color:rgba(245,240,230,0.55);margin-top:16px;line-height:1.7;">Your own private villa — with the full services of a boutique hotel. The best of both worlds.</p>
+  </div>
+  <div class="houses-grid">
+
+    <div class="house-card fade-up d1">
+      <div class="house-card-img-wrap">
+        <img class="house-card-img" src="beach-house-dining.jpg" alt="Casa Shanti">
+      </div>
+      <div class="house-card-body">
+        <span class="house-tag">intimate · 6 bedrooms</span>
+        <h3>Casa Shanti</h3>
+        <p>A beautifully curated Tulum-style villa nestled in the heart of the resort. Private, luxurious, and perfect for groups of 5 to 10 who want the feel of their own home with hotel services on call.</p>
+        <ul class="house-details">
+          <li>3 King bedrooms</li>
+          <li>3 Double bedrooms (2 queen beds each)</li>
+          <li>Cozy private living room</li>
+          <li>Full resort access — beach club, spa &amp; yoga</li>
+          <li>Attentive staff included</li>
+          <li>Perfect for groups of 5–10</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="house-card fade-up d2">
+      <div class="house-card-img-wrap">
+        <img class="house-card-img" src="room-beachfront.jpeg" alt="Casa Grande">
+      </div>
+      <div class="house-card-body">
+        <span class="house-tag">spacious · 6 bedrooms</span>
+        <h3>Casa Grande</h3>
+        <p>A stunning two-story beachfront villa with a large open living space. Book alongside Casa Shanti to accommodate groups of 15–20+.</p>
+        <ul class="house-details">
+          <li>6 bedrooms across 2 floors</li>
+          <li>Large open-plan living room</li>
+          <li>Directly on the beach</li>
+          <li>Full resort access — beach club, spa &amp; yoga</li>
+          <li>Attentive staff included</li>
+          <li>Book both villas for groups of 15–20+</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+  <div style="text-align:center;margin-top:48px;" class="fade-up">
+    <a href="https://wa.me/525592252190" target="_blank" class="btn-gold">inquire about a villa</a>
+  </div>
+</section>
+
+<!-- BUYOUT -->
+<section class="buyout-section fade-up">
+  <div class="buyout-inner">
+    <div class="buyout-img-wrap">
+      <img src="drone-resort.jpg" alt="Amansala full resort buyout">
+    </div>
+    <div class="buyout-text">
+      <span class="eyebrow">exclusive use</span>
+      <h2>full resort<br>buyout</h2>
+      <p>Take over the entire Amansala property for your event — weddings, corporate retreats, milestone celebrations, brand activations, or a group getaway like no other.</p>
+      <p>Your group gets exclusive access to all beachfront spaces, yoga shalas, the spa, beach clubs, and kitchen. We handle everything.</p>
+      <ul class="buyout-list">
+        <li>All hotel rooms &amp; both private villas</li>
+        <li>Five yoga shalas — from 15 to 75 mats</li>
+        <li>Private beachfront dining &amp; bar</li>
+        <li>Dedicated event planning support</li>
+        <li>Spa, wellness &amp; excursion packages</li>
+        <li>Weddings, retreats, birthdays, brand events</li>
+      </ul>
+      <a href="https://wa.me/525592252190" target="_blank" class="btn-outline">get in touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>&copy; 2026 Amansala · Tulum, Mexico</p>
+</footer>
+
+<script>
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60));
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, { threshold: 0.06 });
+document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
