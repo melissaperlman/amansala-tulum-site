@@ -16,7 +16,7 @@ html { scroll-behavior: smooth; }
   --sand: #EDE2D2;
   --terracotta: #BDA68B;
   --espresso: #574B3F;
-  --nearblack: #362F28;
+  --nearblack: #5C4A3A;
   --gold: #C4963A;
   --font-bayer: 'Archetype Bayer Universal', 'Futura', sans-serif;
   --font-serif: 'Cormorant Garamond', serif;
@@ -44,7 +44,7 @@ nav {
   transition: background 0.4s, padding 0.4s;
 }
 nav.scrolled {
-  background: rgba(54,47,40,0.96);
+  background: rgba(92,74,58,0.96);
   backdrop-filter: blur(10px);
   padding: 16px 48px;
 }
@@ -58,13 +58,54 @@ nav.scrolled {
 .nav-links {
   display: flex; gap: 36px; list-style: none; align-items: center;
 }
+.nav-links > li {
+  position: relative;
+}
 .nav-links a {
   font-family: var(--font-bayer);
   font-size: 12px; letter-spacing: 0.25em; text-transform: lowercase;
   color: rgba(245,240,230,0.7); text-decoration: none;
   transition: color 0.3s;
+  white-space: nowrap;
+  position: relative;
 }
 .nav-links a:hover { color: var(--cream); }
+/* dropdowns */
+.nav-dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(36,27,20,0.97);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(196,150,58,0.15);
+  padding: 20px 0 14px;
+  min-width: 200px;
+  list-style: none;
+  margin-top: 0;
+}
+.nav-links > li:hover .nav-dropdown-menu { display: block; }
+/* invisible bridge so mouse can travel from link to menu */
+.nav-links > li > a::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0;
+  top: 100%;
+  height: 20px;
+}
+.nav-dropdown-menu li a {
+  display: block;
+  padding: 10px 24px;
+  font-family: var(--font-bayer);
+  font-size: 11px; letter-spacing: 0.22em; text-transform: lowercase;
+  color: rgba(245,240,230,0.65);
+  transition: color 0.2s, background 0.2s;
+}
+.nav-dropdown-menu li a:hover {
+  color: var(--gold);
+  background: rgba(196,150,58,0.06);
+}
 .nav-book {
   font-family: var(--font-bayer);
   font-size: 9px; letter-spacing: 0.25em; text-transform: lowercase;
@@ -104,7 +145,7 @@ nav.scrolled {
 }
 .hero-eyebrow {
   font-family: var(--font-bayer);
-  font-size: 14px; letter-spacing: 0.5em;
+  font-size: 20px; letter-spacing: 0.5em;
   color: rgba(245,240,230,0.9);
   margin-bottom: 36px;
 }
@@ -176,7 +217,7 @@ body.font-jost .hero-phrase { font-family: 'Jost', sans-serif; font-style: norma
 }
 .paths-intro-eyebrow {
   font-family: var(--font-bayer);
-  font-size: 9px; letter-spacing: 0.45em; text-transform: lowercase;
+  font-size: 16px; letter-spacing: 0.35em; text-transform: lowercase;
   color: var(--terracotta); margin-bottom: 20px;
 }
 .paths-intro-headline {
@@ -488,19 +529,32 @@ body.font-jost .hero-sub {
 
 <!-- NAV -->
 <nav id="nav">
-  <a href="index.html" class="nav-logo">
+  <a href="how-to-book.html" class="nav-logo">
     <img src="../images/amansala-logo.png" alt="Amansala">
   </a>
   <ul class="nav-links">
-    <li><a href="#">About</a></li>
-    <li><a href="#">Rooms</a></li>
-    <li><a href="spa.html">Spa</a></li>
-    <li><a href="beach-club.html">Beach Club</a></li>
-    <li><a href="bachelorette.html">Bachelorette</a></li>
-    <li><a href="#">Tulum</a></li>
-    <li><a href="blog.html">Blog</a></li>
+    <li><a href="about.html">about us</a></li>
+    <li><a href="rooms.html">stay with us</a></li>
+    <li>
+      <a href="#">spend the day with us</a>
+      <ul class="nav-dropdown-menu">
+        <li><a href="beach-club.html">Beach Club</a></li>
+        <li><a href="spa.html">Spa</a></li>
+        <li><a href="ourschedule.html">Classes</a></li>
+      </ul>
+    </li>
+    <li>
+      <a href="#">group bookings</a>
+      <ul class="nav-dropdown-menu">
+        <li><a href="host-a-retreat.html">Host a Retreat</a></li>
+        <li><a href="team-building.html">Team Building</a></li>
+        <li><a href="bachelorette.html">Bachelorette</a></li>
+        <li><a href="weddings.html">Weddings &amp; Events</a></li>
+      </ul>
+    </li>
+    <li><a href="our-retreats.html">join a retreat</a></li>
   </ul>
-  <a href="our-retreats.html" class="nav-book">book now</a>
+  <a href="https://55903.17hats.com/p#/lcf/bdntrftkcpsxncvxprtrdvfwwntrpcwb" target="_blank" class="nav-book">book now</a>
 </nav>
 
 <!-- HERO -->
@@ -508,13 +562,14 @@ body.font-jost .hero-sub {
   <div class="hero-bg"></div>
   <div class="hero-overlay"></div>
   <div class="hero-content">
-    <div class="hero-eyebrow">Amansala · Tulum · Mexico</div>
+    <img src="../images/amansala-logo.png" alt="Amansala" style="height:190px;width:auto;opacity:0.92;margin-bottom:36px;display:block;margin-left:auto;margin-right:auto;">
     <div class="hero-rotator" id="heroRotator">
       <span class="hero-phrase active">Made for real people</span>
       <span class="hero-phrase">by a real person</span>
       <span class="hero-phrase">for those seeking a real experience</span>
-      <span class="hero-phrase">Barefoot luxury.</span>
-      <span class="hero-phrase">Eco-chic style.</span>
+      <span class="hero-phrase">Barefoot luxury</span>
+      <span class="hero-phrase">Eco-chic style</span>
+      <span class="hero-phrase">We were wellness before wellness was cool</span>
     </div>
     <div class="hero-scroll">scroll to explore ↓</div>
   </div>
@@ -523,7 +578,7 @@ body.font-jost .hero-sub {
 <!-- INTRO -->
 <div class="paths-intro fade-up">
   <div class="paths-intro-eyebrow">how to stay</div>
-  <h2 class="paths-intro-headline">How to Stay with Us</h2>
+  <h2 class="paths-intro-headline">Are you looking to</h2>
 </div>
 
 <!-- 3 PATHS -->
@@ -547,7 +602,7 @@ body.font-jost .hero-sub {
     <div class="path-card-overlay"></div>
     <div class="path-card-content">
       <span class="path-card-tag">independent stay</span>
-      <div class="path-card-title">Book<br>a Room</div>
+      <div class="path-card-title">Stay<br>with Us</div>
       <p class="path-card-desc">Stay at Amansala on your own terms. Choose your dates, choose your room, and let Tulum do the rest. Barefoot luxury from day one.</p>
       <span class="path-card-cta">see rooms</span>
     </div>
@@ -578,7 +633,7 @@ body.font-jost .hero-sub {
       <div style="width:48px;height:1px;background:var(--terracotta);margin-bottom:36px;"></div>
       <p style="font-family:var(--font-sans);font-size:0.97rem;font-weight:300;color:var(--espresso);line-height:1.95;margin-bottom:20px;">What started as a 4-room pop-up has become one of the most iconic beachfront resorts in Tulum, Mexico. Renowned for its wabi-sabi design using organic materials, we provide guests with an authentic, rejuvenating experience at our Tulum eco-resort.</p>
       <p style="font-family:var(--font-sans);font-size:0.97rem;font-weight:300;color:var(--espresso);line-height:1.95;margin-bottom:20px;">Whether you join one of our in-house yoga or wellness retreats or book a room, you will find community and a place you want to revisit again and again.</p>
-      <p style="font-family:var(--font-sans);font-size:0.97rem;font-weight:300;color:var(--espresso);line-height:1.95;margin-bottom:28px;">It is recognized for its eco-chic accommodations, yoga retreat, spa, massage and fitness classes. It is a perfect blend of authenticity and comfort.</p>
+      <p style="font-family:var(--font-sans);font-size:0.97rem;font-weight:300;color:var(--espresso);line-height:1.95;margin-bottom:28px;">It is recognized for its eco-chic accommodations, yoga retreat, spa, massage and fitness classes. It is a perfect blend of authenticity and comfort</p>
     </div>
 
     <!-- Location Image -->
@@ -592,27 +647,33 @@ body.font-jost .hero-sub {
   </div>
 </section>
 
-<!-- VIDEO SECTION -->
-<section style="background:var(--nearblack);padding:110px 48px;">
-  <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;" class="fade-up">
-    <div>
-      <div style="font-family:var(--font-bayer);font-size:9px;letter-spacing:0.45em;text-transform:lowercase;color:var(--terracotta);margin-bottom:20px;">the amansala story</div>
-      <h2 style="font-family:var(--font-serif);font-size:clamp(2rem,3.5vw,3rem);font-style:italic;font-weight:300;color:var(--cream);line-height:1.15;margin-bottom:20px;">Two decades of barefoot luxury on the Caribbean Sea</h2>
-      <p style="font-size:0.95rem;font-weight:300;color:rgba(245,240,230,0.65);line-height:1.85;">Amansala has been a destination for those who seek something real — a place to disconnect from the noise and reconnect to what matters. Nestled on a wild stretch of Tulum beach, it has been a home away from home for thousands of guests since 2001.</p>
-    </div>
-    <div style="position:relative;padding-bottom:56.25%;background:#1a1714;">
-      <!-- Replace VIDEO_ID with the actual YouTube or Vimeo ID -->
-      <iframe style="position:absolute;inset:0;width:100%;height:100%;border:none;" src="https://www.youtube.com/embed/szUdl-z__E8" allow="autoplay; encrypted-media" allowfullscreen title="Amansala story"></iframe>
-    </div>
-  </div>
-</section>
 
 <!-- PHILOSOPHY STRIP -->
 <div class="philosophy-strip fade-up">
-  <p>Simple yet stylish, with just the right amount of chic.<br>We were wellness before wellness was cool.
+  <p>Simple yet stylish, with just the right amount of chic.
     <cite>— Melissa Perlman, Founder</cite>
   </p>
 </div>
+
+<!-- DEFINITION SECTION -->
+<section class="fade-up" style="background:#4A3C30;padding:56px 48px;text-align:center;border-top:1px solid rgba(196,150,58,0.12);border-bottom:1px solid rgba(196,150,58,0.12);">
+  <div style="max-width:720px;margin:0 auto;">
+    <div style="font-family:var(--font-bayer);font-size:13px;letter-spacing:0.5em;text-transform:lowercase;color:var(--terracotta);margin-bottom:20px;">origin · sanskrit</div>
+    <div style="font-family:var(--font-serif);font-size:clamp(1.4rem,2.5vw,2.4rem);font-weight:300;color:var(--cream);letter-spacing:0.06em;line-height:1;margin-bottom:28px;">Aman·sala</div>
+    <div style="width:36px;height:1px;background:var(--gold);margin:0 auto 28px;"></div>
+    <div style="display:flex;justify-content:center;gap:48px;flex-wrap:wrap;">
+      <div>
+        <div style="font-family:var(--font-serif);font-style:italic;font-size:clamp(1.6rem,3vw,2.8rem);font-weight:300;color:var(--cream);margin-bottom:8px;">Aman</div>
+        <div style="font-family:var(--font-bayer);font-size:11px;letter-spacing:0.4em;text-transform:lowercase;color:var(--gold);">Peace</div>
+      </div>
+      <div style="font-family:var(--font-serif);font-style:italic;font-size:clamp(1.6rem,3vw,2.8rem);color:rgba(196,150,58,0.3);align-self:center;">+</div>
+      <div>
+        <div style="font-family:var(--font-serif);font-style:italic;font-size:clamp(1.6rem,3vw,2.8rem);font-weight:300;color:var(--cream);margin-bottom:8px;">Sala</div>
+        <div style="font-family:var(--font-bayer);font-size:11px;letter-spacing:0.4em;text-transform:lowercase;color:var(--gold);">Place</div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- FROM HUMBLE BEGINNINGS -->
 <section class="fade-up" style="background:var(--nearblack);padding:110px 48px;">
@@ -626,7 +687,7 @@ body.font-jost .hero-sub {
         <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(20,14,8,0.75),rgba(20,14,8,0.05));display:flex;align-items:flex-end;padding:36px 40px;">
           <div>
             <span style="font-family:var(--font-serif);font-size:clamp(1rem,1.8vw,1.4rem);font-weight:400;color:var(--terracotta);display:block;margin-bottom:6px;">2001</span>
-            <span style="font-family:var(--font-serif);font-style:italic;font-size:clamp(1.2rem,2vw,1.8rem);color:var(--cream);line-height:1.2;">Four rooms.<br>A wild stretch of beach.</span>
+            <span style="font-family:var(--font-serif);font-style:italic;font-size:clamp(1.2rem,2vw,1.8rem);color:var(--cream);line-height:1.2;">Four rooms.<br>A wild stretch of beach</span>
           </div>
         </div>
       </div>
@@ -636,7 +697,7 @@ body.font-jost .hero-sub {
         <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(20,14,8,0.75),rgba(20,14,8,0.05));display:flex;align-items:flex-end;padding:36px 40px;">
           <div>
             <span style="font-family:var(--font-serif);font-size:clamp(1rem,1.8vw,1.4rem);font-weight:400;color:var(--terracotta);display:block;margin-bottom:6px;">2026</span>
-            <span style="font-family:var(--font-serif);font-style:italic;font-size:clamp(1.2rem,2vw,1.8rem);color:var(--cream);line-height:1.2;">Over two decades<br>on the Caribbean.</span>
+            <span style="font-family:var(--font-serif);font-style:italic;font-size:clamp(1.2rem,2vw,1.8rem);color:var(--cream);line-height:1.2;">Over two decades<br>on the Caribbean</span>
           </div>
         </div>
       </div>

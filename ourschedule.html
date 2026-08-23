@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>This Week at Amansala — Schedule</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.cdnfonts.com/css/archetype-bayer-universal" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Jost', sans-serif; font-weight: 300; background: #f0ebe0; color: #2c2318; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+
+:root {
+  --cream: #f0ebe0;
+  --terracotta: #BDA68B;
+  --gold: #C4963A;
+  --nearblack: #2c2318;
+  --card-bg: #e8dfd0;
+  --card-hover: #dfd5c4;
+  --border: rgba(44,35,24,0.1);
+  --font-bayer: 'Archetype Bayer Universal', sans-serif;
+  --font-serif: 'Cormorant Garamond', serif;
+  --font-sans: 'Jost', sans-serif;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* type colors */
+  --yoga-color: #BDA68B;
+  --fitness-color: #C4963A;
+  --wellness-color: #8FA68B;
+  --spa-color: #A88BAF;
+}
+
+/* ── NAV ── */
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 28px 48px; transition: background 0.4s, padding 0.4s; }
+nav.scrolled { background: rgba(240,235,224,0.97); backdrop-filter: blur(10px); padding: 16px 48px; box-shadow: 0 1px 20px rgba(44,35,24,0.08); }
+.nav-logo img { height: 44px; width: auto; display: block; filter: brightness(0); opacity: 0.75; }
+.nav-links { display: flex; gap: 32px; list-style: none; align-items: center; }
+.nav-links a { font-family: var(--font-bayer); font-size: 15px; letter-spacing: 0.2em; text-transform: lowercase; color: rgba(44,35,24,0.65); text-decoration: none; transition: color 0.3s; }
+.nav-links a:hover { color: var(--terracotta); }
+.nav-book { font-family: var(--font-bayer); font-size: 13px; letter-spacing: 0.18em; text-transform: lowercase; padding: 9px 22px; border: 1px solid var(--terracotta); color: var(--terracotta); text-decoration: none; transition: all 0.3s; }
+.nav-book:hover { background: var(--terracotta); border-color: var(--terracotta); color: white; }
+@media(max-width:900px){ .nav-links { display: none; } nav { padding: 20px 24px; } nav.scrolled { padding: 14px 24px; } }
+
+/* ── HERO ── */
+.hero { position: relative; min-height: 64vh; display: flex; align-items: center; justify-content: center; background: #f0ebe0; overflow: hidden; }
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 100%, rgba(196,150,58,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-content { position: relative; z-index: 2; text-align: center; padding: 160px 24px 100px; }
+.hero-eyebrow { font-family: var(--font-bayer); font-size: 11px; letter-spacing: 0.45em; text-transform: lowercase; color: var(--terracotta); display: block; margin-bottom: 28px; }
+.hero-content h1 { font-family: var(--font-bayer); font-size: clamp(2.6rem,7vw,7rem); font-weight: 200; color: var(--nearblack); letter-spacing: 0.06em; line-height: 0.95; text-transform: lowercase; margin-bottom: 28px; }
+.hero-tagline { font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: clamp(18px,2.4vw,26px); color: rgba(44,35,24,0.6); max-width: 520px; margin: 0 auto; line-height: 1.6; }
+.hero-week { display: inline-block; margin-top: 36px; font-family: var(--font-bayer); font-size: 11px; letter-spacing: 0.35em; text-transform: lowercase; color: rgba(44,35,24,0.5); border: 1px solid rgba(44,35,24,0.15); padding: 10px 28px; }
+
+/* ── SCHEDULE SECTION ── */
+.schedule-section { padding: 80px 48px 120px; max-width: 1100px; margin: 0 auto; }
+@media(max-width:860px){ .schedule-section { padding: 60px 24px 80px; } }
+
+/* ── DAY BLOCK ── */
+.day-block { margin-bottom: 72px; }
+.day-block:last-child { margin-bottom: 0; }
+
+.day-header { display: flex; align-items: baseline; gap: 24px; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid rgba(44,35,24,0.12); }
+.day-name { font-family: var(--font-bayer); font-size: clamp(1.4rem, 3vw, 2.2rem); letter-spacing: 0.1em; text-transform: lowercase; color: var(--nearblack); }
+.day-rule { flex: 1; height: 1px; background: rgba(44,35,24,0.08); }
+.day-count { font-family: var(--font-bayer); font-size: 9px; letter-spacing: 0.3em; color: rgba(44,35,24,0.35); }
+
+/* ── EVENT CARDS ── */
+.events-list { display: grid; gap: 3px; }
+
+.event-card { display: grid; grid-template-columns: 88px 1fr auto; align-items: center; gap: 0; background: var(--card-bg); padding: 24px 28px; transition: background 0.3s var(--ease); cursor: default; }
+.event-card:hover { background: var(--card-hover); }
+
+.event-time { font-family: var(--font-bayer); font-size: 11px; letter-spacing: 0.18em; color: rgba(44,35,24,0.45); padding-right: 24px; border-right: 1px solid rgba(245,240,230,0.07); }
+
+.event-main { padding: 0 28px; }
+.event-activity { font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: clamp(1.1rem, 1.8vw, 1.4rem); color: var(--cream); line-height: 1.2; margin-bottom: 5px; }
+.event-meta { display: flex; align-items: center; gap: 14px; }
+.event-location { font-family: var(--font-sans); font-size: 12px; font-weight: 300; color: rgba(44,35,24,0.45); }
+.event-location::before { content: '↳ '; opacity: 0.5; }
+.event-instructor { font-family: var(--font-sans); font-size: 12px; font-weight: 300; color: rgba(245,240,230,0.28); }
+.event-instructor:not(:empty)::before { content: '· '; color: rgba(245,240,230,0.2); }
+
+.event-tag-wrap { display: flex; align-items: center; gap: 8px; }
+.event-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.event-type-label { font-family: var(--font-bayer); font-size: 8px; letter-spacing: 0.25em; text-transform: lowercase; }
+
+.dot-yoga { background: var(--yoga-color); }
+.dot-fitness { background: var(--fitness-color); }
+.dot-wellness { background: var(--wellness-color); }
+.dot-spa { background: var(--spa-color); }
+
+.label-yoga { color: var(--yoga-color); }
+.label-fitness { color: var(--fitness-color); }
+.label-wellness { color: var(--wellness-color); }
+.label-spa { color: var(--spa-color); }
+
+@media(max-width:640px){
+  .event-card { grid-template-columns: 72px 1fr; grid-template-rows: auto auto; gap: 0; padding: 20px 20px; }
+  .event-time { border-right: none; padding-right: 0; padding-bottom: 12px; grid-column: 1; grid-row: 1; }
+  .event-main { padding: 0; grid-column: 2; grid-row: 1 / 3; }
+  .event-tag-wrap { grid-column: 1; grid-row: 2; }
+  .event-type-label { display: none; }
+}
+
+/* ── LEGEND ── */
+.legend { display: flex; flex-wrap: wrap; gap: 20px 32px; margin-bottom: 56px; padding: 24px 28px; background: var(--card-bg); border-left: 2px solid rgba(196,150,58,0.25); }
+.legend-item { display: flex; align-items: center; gap: 9px; }
+.legend-label { font-family: var(--font-bayer); font-size: 9px; letter-spacing: 0.25em; text-transform: lowercase; }
+
+/* ── NOTE SECTION ── */
+.note-section { text-align: center; padding: 64px 48px 80px; border-top: 1px solid rgba(245,240,230,0.06); }
+.note-text { font-family: var(--font-sans); font-size: 13px; font-weight: 300; color: rgba(44,35,24,0.45); line-height: 1.9; margin-bottom: 20px; }
+.note-wa { display: inline-block; font-family: var(--font-bayer); font-size: 9px; letter-spacing: 0.3em; text-transform: lowercase; text-decoration: none; padding: 13px 34px; border: 1px solid rgba(196,150,58,0.35); color: var(--gold); transition: all 0.3s; }
+.note-wa:hover { background: var(--gold); color: var(--nearblack); }
+@media(max-width:860px){ .note-section { padding: 48px 24px 60px; } }
+
+/* ── FOOTER ── */
+footer { background: #1a1714; padding: 40px 48px; text-align: center; border-top: 1px solid rgba(245,240,230,0.05); }
+footer p { font-family: var(--font-bayer); font-size: 8px; letter-spacing: 0.3em; text-transform: lowercase; color: rgba(245,240,230,0.22); }
+
+/* ── FADE UP ── */
+.fade-up { opacity: 0; transform: translateY(20px); transition: opacity 0.9s ease, transform 0.9s ease; }
+.fade-up.visible { opacity: 1; transform: none; }
+.fade-up.d1 { transition-delay: 0.05s; }
+.fade-up.d2 { transition-delay: 0.1s; }
+.fade-up.d3 { transition-delay: 0.15s; }
+.fade-up.d4 { transition-delay: 0.2s; }
+.fade-up.d5 { transition-delay: 0.25s; }
+.fade-up.d6 { transition-delay: 0.3s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="how-to-book.html" class="nav-logo">
+    <img src="../images/amansala-logo.png" alt="Amansala">
+  </a>
+  <ul class="nav-links">
+    <li><a href="how-to-book.html">Home</a></li>
+    <li><a href="rooms.html">Rooms</a></li>
+    <li><a href="spa.html">Spa</a></li>
+    <li><a href="beach-club.html">Beach Club</a></li>
+    <li><a href="bachelorette.html">Bachelorette</a></li>
+    <li><a href="host-a-retreat.html">Retreats</a></li>
+    <li><a href="blog.html">Journal</a></li>
+  </ul>
+  <a href="https://wa.me/525592252190" target="_blank" class="nav-book">enquire</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-eyebrow">Amansala · Tulum · Mexico</span>
+    <h1>this week<br>at amansala</h1>
+    <p class="hero-tagline">Yoga at sunrise, bootcamp on the beach, ceremonies under the stars.</p>
+    <span class="hero-week" id="hero-week-label"></span>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<main class="schedule-section" id="schedule">
+
+  <!-- Legend -->
+  <div class="legend fade-up">
+    <div class="legend-item">
+      <span class="event-dot dot-yoga"></span>
+      <span class="legend-label label-yoga">yoga</span>
+    </div>
+    <div class="legend-item">
+      <span class="event-dot dot-fitness"></span>
+      <span class="legend-label label-fitness">fitness</span>
+    </div>
+    <div class="legend-item">
+      <span class="event-dot dot-wellness"></span>
+      <span class="legend-label label-wellness">wellness</span>
+    </div>
+    <div class="legend-item">
+      <span class="event-dot dot-spa"></span>
+      <span class="legend-label label-spa">spa</span>
+    </div>
+  </div>
+
+  <!-- Days rendered by JS -->
+  <div id="schedule-output"></div>
+
+</main>
+
+<!-- NOTE -->
+<section class="note-section fade-up">
+  <p class="note-text">Schedule subject to change · Contact us on WhatsApp for reservations</p>
+  <a href="https://wa.me/525592252190" target="_blank" class="note-wa">message us on whatsapp</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>&copy; 2026 Amansala · Tulum, Mexico</p>
+</footer>
+
+<script>
+// ============================================================
+//  AMANSALA WEEKLY SCHEDULE — EDIT THIS SECTION EACH WEEK
+//  Change dates, times, activities, locations, instructors
+//  Then save and drag amansala-netlify folder to Netlify
+// ============================================================
+
+const WEEK_LABEL = "April 7 – 13, 2026"; // Update this each week
+
+const schedule = [
+  { day: "Monday",    time: "7:00 AM",  activity: "Sunrise Yoga",         location: "Skye Shala",   instructor: "Sofia",   type: "yoga" },
+  { day: "Monday",    time: "9:00 AM",  activity: "Bikini Bootcamp",       location: "Beach",        instructor: "Melissa", type: "fitness" },
+  { day: "Monday",    time: "5:00 PM",  activity: "Sound Bath",            location: "Skye Shala",   instructor: "Luna",    type: "wellness" },
+  { day: "Tuesday",   time: "7:00 AM",  activity: "Vinyasa Flow",          location: "Skye Shala",   instructor: "Sofia",   type: "yoga" },
+  { day: "Tuesday",   time: "10:00 AM", activity: "Mayan Clay Body Wrap",  location: "Spa",          instructor: "",        type: "spa" },
+  { day: "Wednesday", time: "7:00 AM",  activity: "Sunrise Yoga",          location: "Beach",        instructor: "Sofia",   type: "yoga" },
+  { day: "Wednesday", time: "9:00 AM",  activity: "Bikini Bootcamp",       location: "Beach",        instructor: "Melissa", type: "fitness" },
+  { day: "Wednesday", time: "6:00 PM",  activity: "Cacao Ceremony",        location: "Skye Shala",   instructor: "Luna",    type: "wellness" },
+  { day: "Thursday",  time: "7:00 AM",  activity: "Yin Yoga",              location: "Skye Shala",   instructor: "Sofia",   type: "yoga" },
+  { day: "Thursday",  time: "9:00 AM",  activity: "Pilates",               location: "Skye Shala",   instructor: "Carmen",  type: "fitness" },
+  { day: "Friday",    time: "7:00 AM",  activity: "Sunrise Yoga",          location: "Beach",        instructor: "Sofia",   type: "yoga" },
+  { day: "Friday",    time: "9:00 AM",  activity: "Bikini Bootcamp",       location: "Beach",        instructor: "Melissa", type: "fitness" },
+  { day: "Friday",    time: "7:00 PM",  activity: "Full Moon Ceremony",    location: "Beach",        instructor: "Luna",    type: "wellness" },
+  { day: "Saturday",  time: "8:00 AM",  activity: "Slow Flow Yoga",        location: "Skye Shala",   instructor: "Sofia",   type: "yoga" },
+  { day: "Saturday",  time: "10:00 AM", activity: "Beach Meditation",      location: "Beach",        instructor: "Luna",    type: "wellness" },
+  { day: "Sunday",    time: "8:00 AM",  activity: "Restorative Yoga",      location: "Skye Shala",   instructor: "Sofia",   type: "yoga" },
+  { day: "Sunday",    time: "11:00 AM", activity: "Breathwork",            location: "Skye Shala",   instructor: "Luna",    type: "wellness" },
+];
+
+// ============================================================
+//  NOTHING BELOW THIS LINE NEEDS TO BE EDITED
+// ============================================================
+
+// Set the week label in the hero
+document.getElementById('hero-week-label').textContent = WEEK_LABEL;
+
+// Day order
+const DAY_ORDER = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+
+// Group events by day, preserving order within each day
+const grouped = {};
+DAY_ORDER.forEach(d => { grouped[d] = []; });
+schedule.forEach(event => {
+  if (grouped[event.day] !== undefined) {
+    grouped[event.day].push(event);
+  }
+});
+
+// Render
+const output = document.getElementById('schedule-output');
+const delays = ['d1','d2','d3','d4','d5','d6'];
+
+DAY_ORDER.forEach(day => {
+  const events = grouped[day];
+  if (!events || events.length === 0) return;
+
+  const block = document.createElement('div');
+  block.className = 'day-block fade-up';
+
+  // Day header
+  block.innerHTML = `
+    <div class="day-header">
+      <span class="day-name">${day}</span>
+      <span class="day-rule"></span>
+      <span class="day-count">${events.length} ${events.length === 1 ? 'class' : 'classes'}</span>
+    </div>
+    <div class="events-list"></div>
+  `;
+
+  const list = block.querySelector('.events-list');
+
+  events.forEach((ev, i) => {
+    const delayClass = delays[i % delays.length];
+    const instructorHTML = ev.instructor
+      ? `<span class="event-instructor">${ev.instructor}</span>`
+      : '';
+
+    const card = document.createElement('div');
+    card.className = `event-card fade-up ${delayClass}`;
+    card.innerHTML = `
+      <span class="event-time">${ev.time}</span>
+      <div class="event-main">
+        <div class="event-activity">${ev.activity}</div>
+        <div class="event-meta">
+          <span class="event-location">${ev.location}</span>
+          ${instructorHTML}
+        </div>
+      </div>
+      <div class="event-tag-wrap">
+        <span class="event-dot dot-${ev.type}"></span>
+        <span class="event-type-label label-${ev.type}">${ev.type}</span>
+      </div>
+    `;
+    list.appendChild(card);
+  });
+
+  output.appendChild(block);
+});
+
+// Nav scroll
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60));
+
+// Fade-up observer
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.05 });
+
+// Observe static elements immediately, then re-run after render
+document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+// Also observe dynamically created cards after a tick
+setTimeout(() => {
+  document.querySelectorAll('.fade-up:not(.visible)').forEach(el => obs.observe(el));
+}, 50);
+</script>
+</body>
+</html>

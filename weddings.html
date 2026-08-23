@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weddings in Tulum — Amansala</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Jost:wght@200;300;400;500&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.cdnfonts.com/css/archetype-bayer-universal" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+:root {
+  --ivory: #FAF6F0;
+  --champagne: #F2E8D8;
+  --champagne-mid: #E8D5C0;
+  --gold: #C4963A;
+  --gold-light: #E0C080;
+  --espresso: #3B2F26;
+  --brown-mid: #6b5248;
+  --brown-light: #9a7e74;
+  --cream: #F5F0E6;
+  --nearblack: #2A1F18;
+  --font-bayer: 'Archetype Bayer Universal', 'Futura', sans-serif;
+  --font-serif: 'Cormorant Garamond', serif;
+  --font-sans: 'Jost', sans-serif;
+  --font-script: 'Dancing Script', cursive;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body { font-family: var(--font-sans); font-weight: 300; background: var(--ivory); color: var(--espresso); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+
+/* ── NAV ── */
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 28px 48px; transition: background 0.4s, padding 0.4s; }
+nav.scrolled { background: rgba(42,31,24,0.96); backdrop-filter: blur(10px); padding: 16px 48px; }
+.nav-logo img { height: 44px; width: auto; display: block; filter: brightness(0) invert(1); opacity: 0.9; }
+.nav-links { display: flex; gap: 36px; list-style: none; align-items: center; }
+.nav-links > li { position: relative; }
+.nav-links a { font-family: var(--font-bayer); font-size: 12px; letter-spacing: 0.25em; text-transform: lowercase; color: rgba(245,240,230,0.75); text-decoration: none; transition: color 0.3s; white-space: nowrap; position: relative; }
+.nav-links a:hover { color: var(--cream); }
+.nav-dropdown-menu { display: none; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); background: rgba(36,27,20,0.97); backdrop-filter: blur(12px); border: 1px solid rgba(196,150,58,0.15); padding: 20px 0 14px; min-width: 200px; list-style: none; }
+.nav-links > li:hover .nav-dropdown-menu { display: block; }
+.nav-links > li > a::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 20px; }
+.nav-dropdown-menu li a { display: block; padding: 10px 24px; font-size: 11px; letter-spacing: 0.22em; color: rgba(245,240,230,0.65); transition: color 0.2s, background 0.2s; }
+.nav-dropdown-menu li a:hover { color: var(--gold); background: rgba(196,150,58,0.06); }
+.nav-book { font-family: var(--font-bayer); font-size: 9px; letter-spacing: 0.25em; text-transform: lowercase; padding: 9px 22px; border: 1px solid rgba(245,240,230,0.4); color: var(--cream); text-decoration: none; transition: all 0.3s; }
+.nav-book:hover { background: var(--cream); color: var(--nearblack); }
+@media(max-width:768px){ .nav-links { display: none; } nav { padding: 20px 24px; } }
+
+/* ── HERO ── */
+.hero { position: relative; height: 100vh; min-height: 640px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.hero-slides { position: absolute; inset: 0; }
+.hero-slide { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transition: opacity 1.8s ease-in-out; }
+.hero-slide.active { opacity: 1; }
+.hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(20,12,8,0.25) 0%, rgba(20,12,8,0.72) 100%); z-index: 1; }
+.hero-content { position: relative; z-index: 2; text-align: center; padding: 0 24px; }
+.hero-eyebrow { font-family: var(--font-bayer); font-size: 11px; letter-spacing: 0.5em; text-transform: lowercase; color: rgba(240,220,180,0.85); margin-bottom: 24px; display: block; }
+.hero-script { font-family: var(--font-script); font-size: clamp(4.5rem,10vw,11rem); color: #fff8f0; line-height: 1; margin-bottom: 16px; display: block; text-shadow: 0 2px 48px rgba(80,40,20,0.4); }
+.hero-tagline { font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: clamp(16px,2vw,22px); color: rgba(255,245,230,0.9); max-width: 580px; margin: 0 auto 48px; line-height: 1.7; }
+.hero-cta { display: inline-block; font-family: var(--font-bayer); font-size: 10px; letter-spacing: 0.3em; text-transform: lowercase; padding: 16px 44px; border: 1px solid rgba(240,220,180,0.5); color: rgba(240,220,180,0.9); text-decoration: none; transition: all 0.3s; }
+.hero-cta:hover { background: rgba(240,220,180,0.15); border-color: rgba(240,220,180,0.8); }
+
+/* ── INTRO ── */
+.intro-section { background: var(--ivory); padding: 96px 48px; text-align: center; border-bottom: 1px solid var(--champagne-mid); }
+.eyebrow { font-family: var(--font-bayer); font-size: 10px; letter-spacing: 0.45em; text-transform: lowercase; color: var(--gold); display: block; margin-bottom: 20px; }
+.intro-section h2 { font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: clamp(2.2rem,4vw,4rem); color: var(--espresso); line-height: 1.1; margin-bottom: 28px; }
+.intro-section p { font-family: var(--font-sans); font-size: clamp(15px,1.5vw,17px); font-weight: 300; color: var(--brown-mid); max-width: 700px; margin: 0 auto 20px; line-height: 2; }
+
+/* ── VENUE ── */
+.venue-section { background: var(--nearblack); padding: 96px 48px; }
+.venue-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; align-items: stretch; }
+.venue-image { overflow: hidden; min-height: 520px; }
+.venue-image img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s var(--ease); }
+.venue-image:hover img { transform: scale(1.04); }
+.venue-text { background: rgba(255,255,255,0.04); padding: 72px 64px; display: flex; flex-direction: column; justify-content: center; }
+.venue-text .eyebrow { color: var(--gold); margin-bottom: 20px; }
+.venue-text h2 { font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: clamp(2rem,3.5vw,3.5rem); color: var(--cream); line-height: 1.15; margin-bottom: 28px; }
+.venue-text p { font-family: var(--font-sans); font-size: 14px; font-weight: 300; color: rgba(245,240,230,0.65); line-height: 2; margin-bottom: 16px; }
+.venue-list { list-style: none; margin-top: 28px; }
+.venue-list li { font-family: var(--font-sans); font-size: 13.5px; font-weight: 300; color: rgba(245,240,230,0.75); padding: 11px 0; border-bottom: 1px solid rgba(196,150,58,0.12); display: flex; gap: 14px; align-items: flex-start; }
+.venue-list li:last-child { border-bottom: none; }
+.venue-list li::before { content: ''; display: block; width: 16px; min-width: 16px; height: 1px; background: var(--gold); margin-top: 9px; opacity: 0.5; }
+@media(max-width:900px){ .venue-inner { grid-template-columns: 1fr; } .venue-image { min-height: 360px; } .venue-text { padding: 60px 32px; } }
+
+/* ── PACKAGES ── */
+.packages-section { background: var(--champagne); padding: 96px 48px; text-align: center; }
+.packages-section h2 { font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: clamp(2rem,3.5vw,3.5rem); color: var(--espresso); margin-bottom: 16px; line-height: 1.15; }
+.packages-section .section-sub { font-family: var(--font-serif); font-style: italic; font-size: clamp(15px,1.5vw,18px); color: var(--brown-mid); max-width: 560px; margin: 0 auto 72px; line-height: 1.7; }
+.packages-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; max-width: 1000px; margin: 0 auto; text-align: left; }
+.package-card { background: var(--ivory); padding: 56px 48px 64px; border-top: 3px solid var(--gold); }
+.package-tag { font-family: var(--font-bayer); font-size: 9px; letter-spacing: 0.4em; text-transform: lowercase; color: var(--gold); display: block; margin-bottom: 20px; }
+.package-price { font-family: var(--font-serif); font-style: italic; font-size: clamp(2.8rem,5vw,5rem); font-weight: 300; color: var(--espresso); line-height: 1; margin-bottom: 8px; }
+.package-price-label { font-family: var(--font-bayer); font-size: 9px; letter-spacing: 0.3em; text-transform: lowercase; color: var(--brown-light); display: block; margin-bottom: 32px; }
+.package-card h3 { font-family: var(--font-serif); font-weight: 400; font-size: clamp(1.4rem,2.5vw,2rem); color: var(--espresso); margin-bottom: 20px; }
+.package-card p { font-family: var(--font-sans); font-size: 14px; font-weight: 300; color: var(--brown-mid); line-height: 1.9; margin-bottom: 28px; }
+.package-includes { list-style: none; }
+.package-includes li { font-family: var(--font-sans); font-size: 13px; font-weight: 300; color: var(--brown-mid); padding: 9px 0; border-bottom: 1px solid var(--champagne-mid); display: flex; gap: 14px; align-items: flex-start; }
+.package-includes li:last-child { border-bottom: none; }
+.package-includes li::before { content: ''; display: block; width: 14px; min-width: 14px; height: 1px; background: var(--gold); margin-top: 8px; opacity: 0.6; }
+.package-note { font-family: var(--font-sans); font-size: 12px; font-weight: 300; color: var(--brown-light); margin-top: 28px; line-height: 1.8; }
+@media(max-width:720px){ .packages-grid { grid-template-columns: 1fr; } .package-card { padding: 44px 32px 52px; } }
+
+/* ── ADD-ONS ── */
+.addons-section { background: var(--ivory); padding: 96px 48px; }
+.addons-section .section-header { text-align: center; margin-bottom: 64px; }
+.addons-section h2 { font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: clamp(2rem,3.5vw,3.2rem); color: var(--espresso); margin-bottom: 12px; }
+.addons-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 3px; max-width: 1000px; margin: 0 auto; }
+.addon-card { background: var(--champagne); padding: 40px 32px 44px; border-top: 2px solid var(--gold); }
+.addon-card .addon-price { font-family: var(--font-serif); font-style: italic; font-size: 2.2rem; color: var(--gold); display: block; margin-bottom: 8px; line-height: 1; }
+.addon-card h4 { font-family: var(--font-bayer); font-size: 10px; letter-spacing: 0.2em; text-transform: lowercase; color: var(--espresso); margin-bottom: 12px; }
+.addon-card p { font-family: var(--font-sans); font-size: 12.5px; font-weight: 300; color: var(--brown-mid); line-height: 1.8; }
+@media(max-width:720px){ .addons-grid { grid-template-columns: 1fr; max-width: 440px; margin: 0 auto; } }
+
+/* ── BUYOUT ── */
+.buyout-section { background: var(--nearblack); padding: 96px 48px; text-align: center; }
+.buyout-section .eyebrow { color: var(--gold); margin-bottom: 24px; }
+.buyout-section h2 { font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: clamp(2rem,3.5vw,3.5rem); color: var(--cream); line-height: 1.1; margin-bottom: 28px; }
+.buyout-section p { font-family: var(--font-sans); font-size: 15px; font-weight: 300; color: rgba(245,240,230,0.65); max-width: 640px; margin: 0 auto 16px; line-height: 2; }
+.buyout-stats { display: flex; justify-content: center; gap: 80px; margin-top: 56px; flex-wrap: wrap; }
+.buyout-stat { text-align: center; }
+.buyout-stat-num { font-family: var(--font-serif); font-style: italic; font-size: clamp(3rem,5vw,5rem); font-weight: 300; color: var(--gold); display: block; line-height: 1; margin-bottom: 10px; }
+.buyout-stat-label { font-family: var(--font-bayer); font-size: 9px; letter-spacing: 0.4em; text-transform: lowercase; color: rgba(245,240,230,0.45); }
+
+/* ── CTA ── */
+.cta-section { background: url('chika-night-candles.jpg') center/cover no-repeat; position: relative; padding: 140px 48px; text-align: center; }
+.cta-section::before { content: ''; position: absolute; inset: 0; background: rgba(20,12,8,0.72); }
+.cta-section > * { position: relative; z-index: 1; }
+.cta-section .eyebrow { color: rgba(224,192,128,0.7); margin-bottom: 28px; }
+.cta-section h2 { font-family: var(--font-script); font-size: clamp(3rem,7vw,7rem); color: #fff8f0; line-height: 1.05; margin-bottom: 24px; }
+.cta-section p { font-family: var(--font-sans); font-size: 15px; font-weight: 300; color: rgba(245,235,215,0.75); max-width: 480px; margin: 0 auto 52px; line-height: 1.9; }
+.cta-btn { display: inline-block; font-family: var(--font-bayer); font-size: 10px; letter-spacing: 0.3em; text-transform: lowercase; text-decoration: none; padding: 18px 52px; border: 1px solid rgba(224,192,128,0.5); color: rgba(240,220,180,0.9); transition: all 0.3s; }
+.cta-btn:hover { background: rgba(224,192,128,0.15); border-color: rgba(224,192,128,0.8); }
+
+/* ── FOOTER ── */
+footer { background: var(--nearblack); padding: 48px; text-align: center; }
+footer p { font-family: var(--font-bayer); font-size: 8px; letter-spacing: 0.3em; text-transform: lowercase; color: rgba(245,237,228,0.25); }
+
+/* ── FADE UP ── */
+.fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.9s ease, transform 0.9s ease; }
+.fade-up.visible { opacity: 1; transform: none; }
+.fade-up.d1 { transition-delay: 0.1s; }
+.fade-up.d2 { transition-delay: 0.2s; }
+.fade-up.d3 { transition-delay: 0.3s; }
+
+@media(max-width:600px){
+  .intro-section, .venue-section, .packages-section, .addons-section, .buyout-section, .cta-section { padding: 72px 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="how-to-book.html" class="nav-logo">
+    <img src="../images/amansala-logo.png" alt="Amansala">
+  </a>
+  <ul class="nav-links">
+    <li><a href="rooms.html">stay with us</a></li>
+    <li>
+      <a href="#">spend the day with us</a>
+      <ul class="nav-dropdown-menu">
+        <li><a href="beach-club.html">Beach Club</a></li>
+        <li><a href="spa.html">Spa</a></li>
+        <li><a href="ourschedule.html">Classes</a></li>
+      </ul>
+    </li>
+    <li>
+      <a href="#">group bookings</a>
+      <ul class="nav-dropdown-menu">
+        <li><a href="host-a-retreat.html">Host a Retreat</a></li>
+        <li><a href="team-building.html">Team Building</a></li>
+        <li><a href="bachelorette.html">Bachelorette</a></li>
+        <li><a href="weddings.html">Weddings &amp; Events</a></li>
+      </ul>
+    </li>
+    <li><a href="our-retreats.html">join a retreat</a></li>
+  </ul>
+  <a href="https://55903.17hats.com/p#/lcf/bdntrftkcpsxncvxprtrdvfwwntrpcwb" target="_blank" class="nav-book">book now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-slides">
+    <div class="hero-slide active" style="background-image:url('ceremony-circle.jpeg');background-position:center 40%;"></div>
+    <div class="hero-slide" style="background-image:url('chika-night-candles.jpg');background-position:center center;"></div>
+    <div class="hero-slide" style="background-image:url('chika-night-dining.jpeg');background-position:center center;"></div>
+    <div class="hero-slide" style="background-image:url('dining-setup.jpeg');background-position:center center;"></div>
+    <div class="hero-slide" style="background-image:url('chika-courtyard.jpeg');background-position:center center;"></div>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="hero-eyebrow">Amansala · Tulum · Mexico</span>
+    <span class="hero-script">Weddings</span>
+    <p class="hero-tagline">Exchange your vows in front of the Caribbean Sea — where barefoot luxury meets the most beautiful day of your life.</p>
+    <a href="#packages" class="hero-cta">see packages</a>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section class="intro-section fade-up">
+  <span class="eyebrow">get married in tulum</span>
+  <h2>Love is in the Air at Amansala</h2>
+  <p>Imagine saying "I do" with your toes in the sand, the Caribbean sea as your backdrop, and a team of people who will make every detail perfect. Amansala is your one-stop shop — accommodation, ceremony, reception, and celebration, all in one breathtaking beachfront setting.</p>
+  <p>From an intimate gathering to a full resort buyout for up to 150 guests, we do it all — so you can simply be present for the most important day of your life.</p>
+</section>
+
+<!-- VENUE -->
+<div class="venue-section fade-up">
+  <div class="venue-inner">
+    <div class="venue-image">
+      <img src="chika-night-dining.jpeg" alt="Amansala wedding dinner — Tulum">
+    </div>
+    <div class="venue-text">
+      <span class="eyebrow">the setting</span>
+      <h2>A Beautiful Blend of Boho &amp; Chic</h2>
+      <p>Amansala sits on one of Tulum's finest stretches of Caribbean beachfront. Our venues range from the open-air beachfront terrace to the intimate palm-shaded courtyard — all of it yours for the day.</p>
+      <ul class="venue-list">
+        <li>Beachfront ceremony space with ocean views</li>
+        <li>Beachfront terrace, bar &amp; deck for receptions</li>
+        <li>Palm-lined ceremony path &amp; altar setup</li>
+        <li>Indoor spaces available for weather contingency</li>
+        <li>Up to 150 guests across both properties</li>
+        <li>Full Chi Ka buyout: 25 rooms, 43 beds</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- PACKAGES -->
+<section class="packages-section fade-up" id="packages">
+  <span class="eyebrow">what's included</span>
+  <h2>Wedding Packages</h2>
+  <p class="section-sub">Everything you need to celebrate the way you've always imagined — fully customisable, fully supported.</p>
+  <div class="packages-grid">
+    <div class="package-card fade-up d1">
+      <span class="package-tag">ceremony</span>
+      <span class="package-price">$1,800</span>
+      <span class="package-price-label">USD · flat rate</span>
+      <h3>The Ceremony Package</h3>
+      <p>Everything you need for a beautiful beachfront ceremony — from the altar to the aisle, all set and styled for your moment.</p>
+      <ul class="package-includes">
+        <li>Floral or palm-leaf altar setup</li>
+        <li>Palm-lined ceremony path</li>
+        <li>Sound system &amp; microphone</li>
+        <li>Bench seating for guests</li>
+        <li>Setup &amp; breakdown included</li>
+      </ul>
+      <p class="package-note">Add cocktail hour &amp; appetizers from $55 per person.</p>
+    </div>
+    <div class="package-card fade-up d2">
+      <span class="package-tag">reception</span>
+      <span class="package-price">$210</span>
+      <span class="package-price-label">per person · plus tax &amp; gratuity</span>
+      <h3>The Reception Package</h3>
+      <p>A full evening of dining, dancing, and celebration — everything handled so you can be fully present with the people you love.</p>
+      <ul class="package-includes">
+        <li>Plated, family-style, or buffet dinner service</li>
+        <li>Wine service throughout dinner</li>
+        <li>Simple décor &amp; table settings</li>
+        <li>Dessert table setup</li>
+        <li>3-hour open bar after dinner</li>
+        <li>Music system (DJ hire available)</li>
+        <li>Full staff, setup &amp; breakdown</li>
+      </ul>
+      <p class="package-note">Prices subject to 13% tax and 15% gratuity.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ADD-ONS -->
+<section class="addons-section fade-up">
+  <div class="section-header">
+    <span class="eyebrow">make it extra special</span>
+    <h2>Add-On Experiences</h2>
+  </div>
+  <div class="addons-grid">
+    <div class="addon-card fade-up d1">
+      <span class="addon-price">$85</span>
+      <h4>per person · welcome dinner</h4>
+      <p>A relaxed taco party on the beach — the perfect way to welcome your guests the night before the big day.</p>
+    </div>
+    <div class="addon-card fade-up d2">
+      <span class="addon-price">$55</span>
+      <h4>per person · beachfront brunch</h4>
+      <p>A beautiful morning-after brunch on the beach. Mimosas, fresh fruit, and the Caribbean Sea.</p>
+    </div>
+    <div class="addon-card fade-up d3">
+      <span class="addon-price">$65</span>
+      <h4>per person · mayan clay ceremony</h4>
+      <p>A deeply spiritual and grounding ritual — connect to the land and each other in a way you'll never forget.</p>
+    </div>
+    <div class="addon-card fade-up d1">
+      <span class="addon-price">$650</span>
+      <h4>per hour · mariachi band</h4>
+      <p>Nothing sets the mood like live music. Our mariachi partners bring genuine energy to any celebration.</p>
+    </div>
+    <div class="addon-card fade-up d2">
+      <span class="addon-price">from $900</span>
+      <h4>wedding planner coordination</h4>
+      <p>Our trusted local wedding planners handle every detail — from florals to vendors to timeline management.</p>
+    </div>
+    <div class="addon-card fade-up d3">
+      <span class="addon-price">on quote</span>
+      <h4>event design &amp; florals</h4>
+      <p>Custom floral design, décor styling, and event design tailored to your vision. Share your inspiration and we'll bring it to life.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FULL BUYOUT -->
+<section class="buyout-section fade-up">
+  <span class="eyebrow">exclusive use</span>
+  <h2>The Full Resort Buyout</h2>
+  <p>Reserve the entire Chi Ka property for your wedding weekend — your private beachfront resort, just for your guests. Room block discounts available for groups booking 4 or more nights.</p>
+  <p>We accommodate custom menus, special dietary needs, and all vendor coordination. The only thing we don't provide is the love story — that part is yours.</p>
+  <div class="buyout-stats">
+    <div class="buyout-stat">
+      <span class="buyout-stat-num">25</span>
+      <span class="buyout-stat-label">rooms</span>
+    </div>
+    <div class="buyout-stat">
+      <span class="buyout-stat-num">43</span>
+      <span class="buyout-stat-label">beds</span>
+    </div>
+    <div class="buyout-stat">
+      <span class="buyout-stat-num">150</span>
+      <span class="buyout-stat-label">max guests</span>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <span class="eyebrow">let's make it happen</span>
+  <h2>Start Planning Your Wedding</h2>
+  <p>Tell us about your vision and we'll put together everything you need. Our team is here to make it simple, beautiful, and unforgettable.</p>
+  <a href="https://55903.17hats.com/p#/lcf/bdntrftkcpsxncvxprtrdvfwwntrpcwb" target="_blank" class="cta-btn">get in touch</a>
+</section>
+
+<footer>
+  <p>© Amansala · Tulum, Mexico · All rights reserved</p>
+</footer>
+
+<script>
+// Nav scroll
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60));
+
+// Hero slideshow
+const slides = document.querySelectorAll('.hero-slide');
+let current = 0;
+setInterval(() => {
+  slides[current].classList.remove('active');
+  current = (current + 1) % slides.length;
+  slides[current].classList.add('active');
+}, 4500);
+
+// Fade up on scroll
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — Amansala Tulum</title>
+<meta name="description" content="The story of Amansala — founded in 2001 on a wild stretch of Tulum beach by Melissa Perlman. Two decades of barefoot luxury on the Caribbean Sea.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.cdnfonts.com/css/archetype-bayer-universal" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --cream:#F5F0E6;--sand:#EDE2D2;--sand-deep:#E4D5C0;
+  --terracotta:#BDA68B;--espresso:#574B3F;--nearblack:#362F28;
+  --gold:#C4963A;
+  --font-bayer:'Archetype Bayer Universal','Futura','Century Gothic',sans-serif;
+  --font-serif:'Cormorant Garamond',Georgia,serif;
+  --font-sans:'Jost',sans-serif;
+  --max-w:1200px;
+}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-sans);color:var(--nearblack);background:var(--cream);overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+img{display:block;max-width:100%;height:auto;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:28px 48px;transition:all 0.4s;}
+nav.scrolled{background:rgba(26,23,20,0.96);backdrop-filter:blur(10px);padding:16px 48px;}
+.nav-logo img{height:44px;width:auto;display:block;filter:brightness(0) invert(1);opacity:0.9;}
+.nav-links{display:flex;gap:32px;list-style:none;align-items:center;}
+.nav-links a{font-family:var(--font-bayer);font-size:15px;letter-spacing:0.2em;text-transform:lowercase;color:rgba(245,240,230,0.85);text-decoration:none;transition:color 0.3s;}
+.nav-links a:hover{color:var(--cream);}
+.nav-book{font-family:var(--font-bayer);font-size:13px;letter-spacing:0.18em;text-transform:lowercase;padding:9px 22px;border:1px solid rgba(245,240,230,0.4);color:var(--cream);text-decoration:none;transition:all 0.3s;}
+.nav-book:hover{background:var(--cream);color:var(--nearblack);}
+
+/* HERO */
+.hero{height:80vh;min-height:560px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background-image:url('chika-drone-beach.jpeg');background-size:cover;background-position:center;}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(20,14,8,0.2) 0%,rgba(20,14,8,0.65) 100%);}
+.hero-content{position:relative;z-index:2;text-align:center;padding:0 24px;}
+.hero-eyebrow{font-family:var(--font-bayer);font-size:11px;letter-spacing:0.45em;text-transform:lowercase;color:rgba(245,240,230,0.75);margin-bottom:24px;}
+.hero-content h1{font-family:var(--font-bayer);font-size:clamp(42px,7vw,96px);color:var(--cream);letter-spacing:0.06em;line-height:0.95;text-transform:lowercase;font-weight:200;}
+
+/* INTRO */
+.intro{background:var(--espresso);padding:100px 48px;text-align:center;}
+.intro .eyebrow{font-family:var(--font-bayer);font-size:9px;letter-spacing:0.45em;text-transform:lowercase;color:var(--terracotta);margin-bottom:28px;display:block;}
+.intro h2{font-family:var(--font-serif);font-size:clamp(2rem,3.5vw,3.2rem);font-style:italic;font-weight:300;color:var(--cream);line-height:1.15;margin-bottom:36px;}
+.intro p{font-family:var(--font-sans);font-size:15px;font-weight:300;color:rgba(245,240,230,0.7);max-width:720px;margin:0 auto 20px;line-height:1.95;}
+
+/* ORIGIN STRIP */
+.origin-strip{background:#4A3C30;padding:56px 48px;text-align:center;border-top:1px solid rgba(196,150,58,0.12);border-bottom:1px solid rgba(196,150,58,0.12);}
+.origin-strip .label{font-family:var(--font-bayer);font-size:11px;letter-spacing:0.5em;text-transform:lowercase;color:var(--terracotta);margin-bottom:20px;display:block;}
+.origin-word{font-family:var(--font-serif);font-size:clamp(1.6rem,3vw,2.8rem);font-weight:300;color:var(--cream);letter-spacing:0.06em;display:block;margin-bottom:12px;}
+.origin-meaning{font-family:var(--font-sans);font-size:13px;font-weight:300;color:rgba(245,240,230,0.55);letter-spacing:0.12em;}
+
+/* FOUNDER */
+.founder{display:grid;grid-template-columns:1fr 1fr;min-height:560px;}
+.founder-image{position:relative;overflow:hidden;}
+.founder-image img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;}
+.founder-text{background:var(--cream);padding:80px 72px;display:flex;flex-direction:column;justify-content:center;}
+.founder-text .eyebrow{font-family:var(--font-bayer);font-size:9px;letter-spacing:0.45em;text-transform:lowercase;color:var(--terracotta);margin-bottom:24px;display:block;}
+.founder-text h2{font-family:var(--font-serif);font-size:clamp(1.8rem,3vw,2.8rem);font-style:italic;font-weight:300;color:var(--nearblack);line-height:1.2;margin-bottom:28px;}
+.founder-text p{font-family:var(--font-sans);font-size:14px;font-weight:300;color:var(--espresso);line-height:1.95;margin-bottom:18px;}
+.founder-name{font-family:var(--font-bayer);font-size:9px;letter-spacing:0.3em;text-transform:lowercase;color:var(--terracotta);margin-top:12px;}
+
+/* TIMELINE */
+.timeline{background:var(--nearblack);padding:100px 48px;}
+.timeline-header{text-align:center;margin-bottom:72px;}
+.timeline-header .eyebrow{font-family:var(--font-bayer);font-size:9px;letter-spacing:0.45em;text-transform:lowercase;color:var(--terracotta);margin-bottom:16px;display:block;}
+.timeline-header h2{font-family:var(--font-serif);font-size:clamp(2rem,3.5vw,3.2rem);font-style:italic;font-weight:300;color:var(--cream);line-height:1.15;}
+.timeline-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px;max-width:960px;margin:0 auto 64px;}
+.timeline-card{position:relative;overflow:hidden;height:375px;}
+.timeline-card img{width:100%;height:100%;object-fit:cover;display:block;}
+.timeline-card-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(20,14,8,0.8),rgba(20,14,8,0.05));display:flex;align-items:flex-end;padding:36px 40px;}
+.timeline-card-text .year{font-family:var(--font-serif);font-size:clamp(1rem,1.8vw,1.4rem);font-weight:400;color:var(--terracotta);display:block;margin-bottom:6px;}
+.timeline-card-text .caption{font-family:var(--font-serif);font-style:italic;font-size:clamp(1.2rem,2vw,1.8rem);color:var(--cream);line-height:1.2;}
+.timeline-note{font-family:var(--font-sans);font-size:14px;font-weight:300;color:rgba(245,240,230,0.55);text-align:center;max-width:640px;margin:0 auto;line-height:1.95;}
+
+/* MAP */
+.map-section{background:var(--espresso);padding:0;}
+.map-grid{display:grid;grid-template-columns:1fr 1fr;}
+.map-image{position:relative;min-height:480px;overflow:hidden;}
+.map-image img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;}
+.map-text{padding:80px 64px;display:flex;flex-direction:column;justify-content:center;}
+.map-text .eyebrow{font-family:var(--font-bayer);font-size:9px;letter-spacing:0.45em;text-transform:lowercase;color:var(--terracotta);margin-bottom:20px;display:block;}
+.map-text h2{font-family:var(--font-serif);font-size:clamp(1.8rem,3vw,2.8rem);font-style:italic;font-weight:300;color:var(--cream);line-height:1.2;margin-bottom:28px;}
+.map-text p{font-family:var(--font-sans);font-size:14px;font-weight:300;color:rgba(245,240,230,0.6);line-height:1.9;margin-bottom:32px;}
+.map-cta{display:inline-block;font-family:var(--font-bayer);font-size:9px;letter-spacing:0.3em;text-transform:lowercase;padding:13px 32px;border:1px solid rgba(245,240,230,0.35);color:var(--cream);text-decoration:none;transition:all 0.3s;width:fit-content;}
+.map-cta:hover{background:var(--cream);color:var(--nearblack);}
+
+/* FOOTER */
+footer{background:var(--nearblack);padding:64px 48px;text-align:center;}
+footer .logo{font-family:var(--font-bayer);font-size:18px;letter-spacing:0.3em;text-transform:lowercase;color:var(--cream);margin-bottom:20px;}
+footer p{font-family:var(--font-sans);font-size:12px;font-weight:300;color:rgba(245,240,230,0.35);line-height:1.9;}
+
+/* FADE UP */
+.fade-up{opacity:0;transform:translateY(32px);transition:opacity 0.8s ease,transform 0.8s ease;}
+.fade-up.visible{opacity:1;transform:none;}
+
+@media(max-width:768px){
+  nav{padding:20px 24px;}
+  nav.scrolled{padding:14px 24px;}
+  .founder{grid-template-columns:1fr;}
+  .founder-image{height:400px;}
+  .timeline-grid{grid-template-columns:1fr;}
+  .timeline-card{height:300px;}
+  .map-grid{grid-template-columns:1fr;}
+  .map-image{min-height:320px;}
+  .intro{padding:72px 32px;}
+  .founder-text{padding:56px 32px;}
+  .map-text{padding:56px 32px;}
+  .timeline{padding:72px 32px;}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="how-to-book.html" class="nav-logo">
+    <img src="images/amansala-logo.png" alt="Amansala">
+  </a>
+  <ul class="nav-links">
+    <li><a href="how-to-book.html">home</a></li>
+    <li><a href="about.html">about</a></li>
+    <li><a href="spa.html">spa</a></li>
+    <li><a href="beach-club.html">beach club</a></li>
+    <li><a href="bachelorette.html">bachelorette</a></li>
+    <li><a href="host-a-retreat.html">retreats</a></li>
+    <li><a href="blog.html">journal</a></li>
+  </ul>
+  <a href="how-to-book.html#book" class="nav-book">book now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">amansala · tulum · mexico · est. 2001</div>
+    <h1>our story</h1>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section class="intro fade-up">
+  <span class="eyebrow">the amansala story</span>
+  <h2>Two decades of barefoot luxury on the Caribbean Sea</h2>
+  <p>Amansala has been a destination for those who seek something real — a place to disconnect from the noise and reconnect to what matters. Nestled on a wild stretch of Tulum beach, it has been a home away from home for thousands of guests since 2001.</p>
+  <p>Whether you join one of our in-house yoga or wellness retreats or simply book a room, you will find community and a place you want to revisit again and again.</p>
+</section>
+
+<!-- ORIGIN STRIP -->
+<div class="origin-strip fade-up">
+  <span class="label">origin · sanskrit</span>
+  <span class="origin-word">Aman·sala</span>
+  <span class="origin-meaning">aman — peace &nbsp;·&nbsp; sala — space / hall</span>
+</div>
+
+<!-- FOUNDER -->
+<div class="founder fade-up">
+  <div class="founder-image">
+    <img src="melissa-perlman.webp" alt="Melissa Perlman — Founder, Amansala">
+  </div>
+  <div class="founder-text">
+    <span class="eyebrow">the founder</span>
+    <h2>Melissa Perlman</h2>
+    <p>In 2001, Melissa arrived on a stretch of Tulum beach before the world had discovered it. What she built from four rooms and a vision became one of the most beloved wellness destinations in Mexico.</p>
+    <p>A pioneer in retreat-led hospitality, Melissa has spent over two decades creating the conditions for transformation — combining movement, community, and barefoot living into something that simply feels like home.</p>
+    <p>"Simple yet stylish, with just the right amount of chic."</p>
+    <span class="founder-name">melissa perlman · founder</span>
+  </div>
+</div>
+
+<!-- TIMELINE -->
+<section class="timeline fade-up">
+  <div class="timeline-header">
+    <span class="eyebrow">our story</span>
+    <h2>From humble beginnings to today</h2>
+  </div>
+  <div class="timeline-grid">
+    <div class="timeline-card">
+      <img src="melissa-building.webp" alt="The original Amansala — 2001">
+      <div class="timeline-card-overlay">
+        <div class="timeline-card-text">
+          <span class="year">2001</span>
+          <span class="caption">Four rooms.<br>A wild stretch of beach</span>
+        </div>
+      </div>
+    </div>
+    <div class="timeline-card">
+      <img src="chika-drone2.jpg" alt="Amansala today">
+      <div class="timeline-card-overlay">
+        <div class="timeline-card-text">
+          <span class="year">2026</span>
+          <span class="caption">Over two decades<br>on the Caribbean</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="timeline-note">What started as a 4-room pop-up in 2001 has grown into one of Tulum's most beloved beachfront resorts — while staying true to the vision that started it all.</p>
+</section>
+
+<!-- MAP -->
+<section class="map-section fade-up">
+  <div class="map-grid">
+    <div class="map-image">
+      <img src="amansala-map.webp" alt="Amansala location map — Tulum beach">
+    </div>
+    <div class="map-text">
+      <span class="eyebrow">find us</span>
+      <h2>On the most beautiful stretch of Tulum beach</h2>
+      <p>Carretera Tulum-Boca Paila km 7<br>Tulum, Quintana Roo, Mexico<br><br>45 minutes from Tulum International Airport<br>2 hours from Cancún International Airport</p>
+      <a href="https://maps.google.com/?q=Amansala+Tulum" target="_blank" class="map-cta">get directions</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">amansala</div>
+  <p>Carretera Tulum-Boca Paila km 7 · Tulum, Quintana Roo, Mexico<br>© 2026 Amansala. All rights reserved.</p>
+</footer>
+
+<script>
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
+});
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }});
+}, {threshold: 0.12});
+document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chi Ka — Amansala Tulum</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.cdnfonts.com/css/archetype-bayer-universal" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Jost', sans-serif; font-weight: 300; background: #f0ebe0; color: #2c2318; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+
+:root {
+  --cream: #f0ebe0; --sand: #e8dfd0; --terracotta: #c4896a;
+  --espresso: #574B3F; --nearblack: #2c2318; --gold: #C4963A;
+  --font-bayer: 'Archetype Bayer Universal', sans-serif;
+  --font-serif: 'Cormorant Garamond', serif;
+  --font-sans: 'Jost', sans-serif;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ── NAV ── */
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 28px 48px; transition: background 0.4s, padding 0.4s; }
+nav.scrolled { background: rgba(240,235,224,0.97); backdrop-filter: blur(10px); padding: 16px 48px; box-shadow: 0 1px 20px rgba(44,35,24,0.08); }
+.nav-logo img { height: 44px; width: auto; display: block; filter: brightness(0) invert(1); opacity: 0.9; transition: filter 0.4s; }
+nav.scrolled .nav-logo img { filter: brightness(0); opacity: 0.75; }
+.nav-links { display: flex; gap: 32px; list-style: none; align-items: center; }
+.nav-links a { font-family: var(--font-bayer); font-size: 15px; letter-spacing: 0.2em; text-transform: lowercase; color: rgba(245,240,230,0.8); text-decoration: none; transition: color 0.3s; }
+nav.scrolled .nav-links a { color: rgba(44,35,24,0.65); }
+.nav-links a:hover { color: var(--terracotta); }
+.nav-book { font-family: var(--font-bayer); font-size: 13px; letter-spacing: 0.18em; text-transform: lowercase; padding: 9px 22px; border: 1px solid rgba(245,240,230,0.5); color: rgba(245,240,230,0.9); text-decoration: none; transition: all 0.3s; }
+nav.scrolled .nav-book { border-color: var(--terracotta); color: var(--terracotta); }
+.nav-book:hover { background: var(--terracotta); border-color: var(--terracotta); color: white; }
+@media(max-width:900px){ .nav-links { display: none; } nav { padding: 20px 24px; } }
+
+/* ── HERO ── */
+.hero { position: relative; height: 100vh; min-height: 640px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center center; }
+.hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(10,8,6,0.3) 0%, rgba(10,8,6,0.65) 100%); }
+.hero-content { position: relative; z-index: 2; text-align: center; padding: 0 24px; }
+.hero-eyebrow { font-family: var(--font-bayer); font-size: 13px; letter-spacing: 0.45em; color: var(--terracotta); display: block; margin-bottom: 24px; }
+.hero-title { font-family: var(--font-bayer); font-size: clamp(7rem,16vw,17rem); font-weight: 200; letter-spacing: 0.12em; text-transform: lowercase; color: var(--cream); line-height: 0.9; display: block; margin-bottom: 28px; }
+.hero-sub { font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: clamp(22px,2.6vw,34px); color: rgba(245,240,230,0.8); max-width: 740px; margin: 0 auto 44px; line-height: 1.65; }
+.hero-cta { display: inline-block; font-family: var(--font-bayer); font-size: 11px; letter-spacing: 0.3em; text-transform: lowercase; padding: 16px 44px; border: 1px solid rgba(245,240,230,0.45); color: var(--cream); text-decoration: none; transition: all 0.3s; }
+.hero-cta:hover { background: var(--cream); color: var(--nearblack); }
+
+/* ── INTRO ── */
+.intro-section { background: #231f1b; padding: 100px 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; align-items: stretch; max-width: 1300px; margin: 0 auto; }
+.intro-img-wrap { overflow: hidden; min-height: 560px; }
+.intro-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s var(--ease); }
+.intro-img-wrap:hover img { transform: scale(1.04); }
+.intro-text { background: #2d2822; padding: 80px 64px; display: flex; flex-direction: column; justify-content: center; }
+.intro-text .eyebrow { font-family: var(--font-bayer); font-size: 10px; letter-spacing: 0.5em; text-transform: lowercase; color: var(--terracotta); display: block; margin-bottom: 20px; }
+.intro-text h2 { font-family: var(--font-bayer); font-size: clamp(2.5rem,4vw,4.5rem); font-weight: 200; letter-spacing: 0.1em; text-transform: lowercase; color: var(--cream); line-height: 1; margin-bottom: 28px; }
+.intro-text p { font-family: var(--font-sans); font-size: 15px; font-weight: 300; color: rgba(245,240,230,0.6); line-height: 1.95; margin-bottom: 16px; }
+.gold-line { width: 48px; height: 1px; background: var(--gold); margin-bottom: 32px; }
+@media(max-width:860px){ .intro-section { grid-template-columns: 1fr; padding: 60px 24px; } .intro-img-wrap { min-height: 360px; } .intro-text { padding: 60px 32px; } }
+
+/* ── GALLERY ── */
+.gallery-section { background: #1a1714; padding: 3px 0; }
+.gallery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; max-width: 1300px; margin: 0 auto; }
+.gallery-item { overflow: hidden; aspect-ratio: 4/3; }
+.gallery-item.tall { aspect-ratio: 2/3; }
+.gallery-item.wide { grid-column: span 2; aspect-ratio: 16/7; }
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s var(--ease); }
+.gallery-item:hover img { transform: scale(1.05); }
+.gallery-item img.rotated { transform: rotate(90deg) scale(1.4); }
+.gallery-item:hover img.rotated { transform: rotate(90deg) scale(1.48); }
+@media(max-width:600px){ .gallery-grid { grid-template-columns: 1fr; } .gallery-item.wide { grid-column: span 1; aspect-ratio: 4/3; } }
+
+/* ── FEATURE STRIP ── */
+.feature-strip { background: #231f1b; padding: 80px 48px; display: flex; gap: 3px; max-width: 1300px; margin: 0 auto; }
+.feature-item { flex: 1; background: #2d2822; padding: 48px 40px; }
+.feature-item .f-num { font-family: var(--font-serif); font-style: italic; font-size: 3rem; color: rgba(196,150,58,0.35); display: block; margin-bottom: 16px; line-height: 1; }
+.feature-item h3 { font-family: var(--font-bayer); font-size: 11px; letter-spacing: 0.2em; text-transform: lowercase; color: var(--cream); margin-bottom: 12px; }
+.feature-item p { font-family: var(--font-sans); font-size: 13px; font-weight: 300; color: rgba(245,240,230,0.5); line-height: 1.85; }
+@media(max-width:760px){ .feature-strip { flex-direction: column; padding: 48px 24px; } }
+
+/* ── CTA ── */
+.cta-section { background: #2d2822; padding: 120px 48px; text-align: center; border-top: 1px solid rgba(196,150,58,0.15); }
+.cta-section .eyebrow { font-family: var(--font-bayer); font-size: 10px; letter-spacing: 0.5em; text-transform: lowercase; color: var(--terracotta); display: block; margin-bottom: 24px; }
+.cta-section h2 { font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: clamp(2.5rem,5vw,5rem); color: var(--cream); line-height: 1.1; margin-bottom: 20px; }
+.cta-section p { font-family: var(--font-sans); font-size: 15px; font-weight: 300; color: rgba(245,240,230,0.55); margin-bottom: 52px; max-width: 480px; margin-left: auto; margin-right: auto; line-height: 1.9; }
+.btn-whatsapp { display: inline-block; font-family: var(--font-bayer); font-size: 11px; letter-spacing: 0.3em; text-transform: lowercase; padding: 18px 52px; background: var(--gold); color: var(--nearblack); text-decoration: none; transition: opacity 0.3s; }
+.btn-whatsapp:hover { opacity: 0.85; }
+
+/* ── FOOTER ── */
+footer { background: #0f0d0b; padding: 48px; text-align: center; border-top: 1px solid rgba(245,240,230,0.05); }
+footer p { font-family: var(--font-bayer); font-size: 8px; letter-spacing: 0.3em; text-transform: lowercase; color: rgba(245,240,230,0.22); }
+
+/* ── FADE UP ── */
+.fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.9s ease, transform 0.9s ease; }
+.fade-up.visible { opacity: 1; transform: none; }
+.fade-up.d1 { transition-delay: 0.1s; }
+.fade-up.d2 { transition-delay: 0.2s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="how-to-book.html" class="nav-logo">
+    <img src="../images/amansala-logo.png" alt="Amansala">
+  </a>
+  <ul class="nav-links">
+    <li><a href="how-to-book.html">Home</a></li>
+    <li><a href="rooms.html">Rooms</a></li>
+    <li><a href="spa.html">Spa</a></li>
+    <li><a href="beach-club.html">Beach Club</a></li>
+    <li><a href="bachelorette.html">Bachelorette</a></li>
+    <li><a href="host-a-retreat.html">Retreats</a></li>
+    <li><a href="blog.html">Journal</a></li>
+  </ul>
+  <a href="https://wa.me/525592252190" target="_blank" class="nav-book">enquire</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <img class="hero-img" src="chika-featured.jpg" alt="Chi Ka at Amansala" style="object-position: center center;">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="hero-eyebrow">Boutique Hotel · Beach Club · Spa · by Amansala</span>
+    <span class="hero-title">Chi Ka</span>
+    <p class="hero-sub">Tulum's biggest beach house — where art, architecture, and the ocean meet.</p>
+    <a href="#story" class="hero-cta">discover chi ka</a>
+  </div>
+</section>
+
+<!-- INTRO -->
+<div id="story" class="intro-section fade-up">
+  <div class="intro-img-wrap">
+    <img src="chika-sign.jpeg" alt="Chi Ka sign" style="object-position: center 30%; transform: scale(1.6); transform-origin: center 35%;">
+  </div>
+  <div class="intro-text">
+    <span class="eyebrow">Amansala · Tulum · Mexico</span>
+    <div class="gold-line"></div>
+    <h2>a new kind<br>of stay</h2>
+    <p>Chi Ka is the newest addition to the Amansala collection — a boutique beachfront property with the same soul, warmth, and attention to detail that has made Amansala one of Tulum's most beloved resorts for over 25 years.</p>
+    <p>Sculptural white architecture, arched windows framing the Caribbean Sea, and the kind of quiet luxury that lets you truly exhale.</p>
+  </div>
+</div>
+
+<!-- GALLERY -->
+<div class="gallery-section fade-up">
+  <div class="gallery-grid">
+    <div class="gallery-item wide">
+      <img src="chika-night-dining.jpeg" alt="Chi Ka night dining">
+    </div>
+    <div class="gallery-item tall">
+      <img src="chika-courtyard.jpeg" alt="Chi Ka courtyard">
+    </div>
+    <div class="gallery-item tall">
+      <img src="chika-arch-window.jpeg" alt="Chi Ka arched window ocean view">
+    </div>
+    <div class="gallery-item">
+      <img src="chika-night-building.jpg" alt="Chi Ka at night">
+    </div>
+    <div class="gallery-item">
+      <img src="chika-night-pool.jpg" alt="Chi Ka pool at night">
+    </div>
+    <div class="gallery-item">
+      <img src="chika-night-candles.jpg" alt="Chi Ka evening ambiance">
+    </div>
+    <div class="gallery-item">
+      <img src="chika-architecture.jpeg" alt="Chi Ka architecture">
+    </div>
+    <div class="gallery-item">
+      <img src="chika-shadow.jpeg" alt="Chi Ka sculptural detail">
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<div class="feature-strip fade-up">
+  <div class="feature-item">
+    <span class="f-num">01</span>
+    <h3>Beachfront location</h3>
+    <p>Directly on the white sand beach of Tulum — wake up to the sound of the Caribbean Sea.</p>
+  </div>
+  <div class="feature-item">
+    <span class="f-num">02</span>
+    <h3>Sculptural design</h3>
+    <p>Organic arches, smooth white cement, and hand-crafted details — architecture as art.</p>
+  </div>
+  <div class="feature-item">
+    <span class="f-num">03</span>
+    <h3>Full Amansala access</h3>
+    <p>Guests enjoy all Amansala amenities — beach club, spa, yoga, dining, and more.</p>
+  </div>
+  <div class="feature-item">
+    <span class="f-num">04</span>
+    <h3>Intimate &amp; exclusive</h3>
+    <p>A small collection of rooms perfect for couples, groups, or a complete buyout.</p>
+  </div>
+</div>
+
+<!-- CTA -->
+<section class="cta-section fade-up">
+  <span class="eyebrow">book your stay</span>
+  <h2>Stay at Chi Ka</h2>
+  <p>Contact us on WhatsApp to check availability and plan your stay at Chi Ka.</p>
+  <a href="https://wa.me/525592252190" target="_blank" class="btn-whatsapp">enquire via whatsapp</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>&copy; 2026 Amansala · Tulum, Mexico</p>
+</footer>
+
+<script>
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60));
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, { threshold: 0.06 });
+document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
